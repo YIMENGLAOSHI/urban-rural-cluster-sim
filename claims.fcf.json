@@ -1291,5 +1291,37 @@
    "params": {}
   },
   "refutation": "抽验被剔县若≥30%实际为真实户籍值,则标记规则过严需修订阈值"
+ },
+ {
+  "claim_id": "GNET.bulletin-direct.2026-12",
+  "statement": "公报散数据采集法首次系统性验证:16个大城市核心城区H从区级统计公报(西城148.6万/海淀240.9万,区政府官网原文)/地方志馆(硚口541947人精确)/人口和就业年鉴县级条目(东城97.8167万)免费获取,12县首次获G估计;北京西城G=70.94万(户籍在外占户籍人口47%)为内城置换机制最极端县级样本;全国G干净样本扩至2212县。",
+  "main_metric": {
+   "name": "bulletin_direct_counties",
+   "direction": "measurement",
+   "threshold": "16县H+12县G,公报原文占比>50%"
+  },
+  "zero_model": {
+   "type": "threshold",
+   "definition": "若公报值与人口就业年鉴同县值偏差>2%,则公报口径不可混用",
+   "params": {
+    "max_dev_pct": 2.0
+   }
+  },
+  "refutation": "任一直采县后续在官方全表中出现>5%偏差,则公报直采规程失效"
+ },
+ {
+  "claim_id": "GNET.xjuan2022.harvest.2026-12",
+  "statement": "GitHub公开镜像(data889/dataset)县域统计年鉴县市卷2022全省PDF免费收割:1711县户籍人口全角文本解析,1598县代码+省匹配,H2021独立面板存档;H/P>2质量规则拦截6县列错(龙港/佳县/子洲/正宁/卓资/茫崖),G新增34县(H2021代理);全国干净样本2212县,2010期986缺H县确认在GitHub无免费完整源。",
+  "main_metric": {
+   "name": "github_harvest_counties",
+   "direction": "measurement",
+   "threshold": "1598县H2021+34县G"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "H/P>2规则若漏过>5%列错,则县市卷文本解析规程不可信",
+   "params": {}
+  },
+  "refutation": "县市卷H与后续官方全表比对若系统性偏向+10%以上,则2021代理解读需修订"
  }
 ]
