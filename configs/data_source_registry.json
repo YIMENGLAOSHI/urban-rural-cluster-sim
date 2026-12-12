@@ -78,6 +78,28 @@
       "priority": 1,
       "use": "一次性补齐2020期I列全部缺口(含大城市核心区33个分型县),并独立复核现有inflow_2020_clean.csv",
       "risk": "PDF电子化转录,需锚点校验(总人=男+女,省市县分层求和)"
+    },
+    {
+      "id": "E1",
+      "name": "GitHub data889/dataset 县市卷2022全省PDF(已用)",
+      "url": "https://github.com/data889/dataset",
+      "coverage": "1,711县户籍人口(2021年末),县+县级市+远郊区(不含核心城区)",
+      "status": "harvested",
+      "yield": "G新增34县,干净样本2205;H2021面板1598县存档"
+    },
+    {
+      "id": "EX1",
+      "name": "firc-dataset 1998-2020县域面板",
+      "url": "https://github.com/futureflsl2/firc-dataset",
+      "status": "dead_end",
+      "note": "索引指向mbd.pub付费市场(JS渲染无字段预览),未购买不采用"
+    },
+    {
+      "id": "EX2",
+      "name": "GitHub县域面板全域搜索",
+      "url": "https://github.com/search",
+      "status": "exhausted",
+      "note": "leiii/census=现有普查文件源头;GeorgeHaotianBai=抽样清单非数据;其余均为区划/书库误报;2010年缺H(986县)在GitHub无免费完整源"
     }
   ],
   "output_files": {
