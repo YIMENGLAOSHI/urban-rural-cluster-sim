@@ -2028,5 +2028,46 @@
     "sha256": "c6740a39dedcb448c4fce32f23969e9ca2c309a9937c33ddcaa71a7898775787"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.wri7th-open-inflow-source",
+  "claim": "世界资源研究所(WRI)公开S3发布的七普分县数据(data_county,age_47/48/49=户口登记地在外三分类)是合法可引用的县级迁入源，覆盖3115单元含市辖区；与本项目既有迁入互证(东城23.17万/西城70.94万一分不差)，并净补217县G。",
+  "verdict": "通过",
+  "research_phase": "data_harvest",
+  "evidence": [
+   {
+    "name": "wri_census.xlsx",
+    "sha256": "32b85f98185a98a8603f2f854642f88a8c9a103ebc13cc8367da9e36f0829a61",
+    "kind": "open_source_xlsx"
+   },
+   {
+    "name": "G_county_2020_v7_wri.csv",
+    "sha256": "737458e13fcba4f5ac2a13026b61f0969cf09ae6c9de787c0aaffee6649d88c2",
+    "kind": "panel"
+   }
+  ],
+  "zero_model": {
+   "type": "other",
+   "definition": "WRI迁入与本管线既有迁入无一致性；或东城/西城I不匹配",
+   "params": {
+    "validate_counties": [
+     "东城区",
+     "西城区"
+    ],
+    "net_new": 217
+   },
+   "direction": "higher_better"
+  },
+  "stop_conditions": "东城/西城I偏差>1%即证伪互证；出现重名串码即降级",
+  "claimcheck": {
+   "expect": {
+    "source": "china-data-team-bucket-public S3 (WRI China, 署名引用)",
+    "license_note": "研究引用,非破解",
+    "covers_districts": 976,
+    "I_total_wan": 28034,
+    "P_total_wan": 136737
+   }
+  },
+  "date_added": "2026-12-13"
  }
 ]
