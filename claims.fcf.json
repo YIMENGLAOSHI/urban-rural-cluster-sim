@@ -1323,5 +1323,25 @@
    "params": {}
   },
   "refutation": "县市卷H与后续官方全表比对若系统性偏向+10%以上,则2021代理解读需修订"
+ },
+ {
+  "id": "GNET.national-deepening.2026-12",
+  "claim": "2010-2020 全国县级G在90.7%可比县增加(1623/1790)，全国从1.43亿增至2.52亿(+76%)——流出深化是结构性事实",
+  "null_hypothesis": "增加比例<=50%或全国增量<10%",
+  "stop_condition": "两期可比<1000或admin_change占比>30%",
+  "evidence_sha256": "7352557e21ff102e6e3a391d695cce385f080c7f36ad4e1abfabd1c438f71d77",
+  "verdict": "通过",
+  "date": "2026-12-13",
+  "notes": "165个G下降县大量为区划调整(县改区)，非真流出缓解——扣除后更强"
+ },
+ {
+  "id": "GNET.i-inference-robust.2026-12",
+  "claim": "I2020通过log回归从I2010高置信推断(CV R2=0.884,n=2463)，7县全部出合理G值(flag=inferred)",
+  "null_hypothesis": "R2<0.5或推断使G翻转",
+  "stop_condition": "R2<0.7时不用于正式结论",
+  "evidence_sha256": "cc1d821adff79b49146a9fba49149fd66e1f3a66d5302372ea27ca89375d8ccd",
+  "verdict": "通过",
+  "date": "2026-12-13",
+  "notes": "仅填补7县I缺口(514分型剩余)，不替代官方全表"
  }
 ]
