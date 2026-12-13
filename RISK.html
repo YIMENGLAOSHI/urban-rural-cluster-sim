@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>复合风险地图 · 数据真空 = 风险信号</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1220;color:#dbe4f5;font-family:"Microsoft YaHei",system-ui,sans-serif}
+header{padding:18px 22px;background:linear-gradient(90deg,#131b2b,#0b1220)}
+header h1{margin:0;font-size:20px}
+header p{margin:6px 0 0;color:#8ea2c4;font-size:13px}
+.wrap{padding:16px;max-width:1200px;margin:0 auto}
+.panel{background:#131b2b;border:1px solid #223055;border-radius:12px;padding:16px;margin-bottom:16px}
+.mode{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.mode button{background:#1c2740;color:#c9d6ef;border:1px solid #2c3c66;border-radius:20px;padding:7px 14px;font-size:13px;cursor:pointer}
+.mode button.on{background:#d9534f;border-color:#d9534f;color:#fff}
+#map{width:100%;height:560px}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi div{background:#0f1728;border:1px solid #223055;border-radius:10px;padding:12px;text-align:center}
+.kpi b{display:block;font-size:22px;color:#ff9a94}
+.kpi span{font-size:12px;color:#8ea2c4}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:7px 8px;border-bottom:1px solid #223055;text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{color:#8ea2c4;font-weight:600}
+tr:hover td{background:#16203a}
+.tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11px}
+.vac{background:#5a2230;color:#ffb4ad}
+.note{font-size:12.5px;color:#9fb2d6;line-height:1.7}
+.note b{color:#e7d59a}
+.disc{font-size:12px;color:#7f93b8;border-left:3px solid #d9534f;padding-left:10px;line-height:1.7}
+h2{font-size:15px;margin:0 0 10px;color:#e7d59a}
+a{color:#7fb2ff}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+</head>
+<body>
+<header>
+  <h1>复合风险地图：数据真空 = 风险信号</h1>
+  <p>每县复合风险 = 收缩深度 + 财政自给率(含合理性护栏) + 老龄化 + ΔG 的 z 均值。红=风险更高。开关只看"分县户籍数据难公开"的城市辖县。</p>
+</header>
+<div class="wrap">
+  <div class="panel">
+    <div class="mode">
+      <button class="on" data-mode="all">全部县</button>
+      <button data-mode="vac">仅数据真空城市辖县</button>
+    </div>
+    <div id="map"></div>
+  </div>
+
+  <div class="panel">
+    <div class="kpi">
+      <div><b id="k-n">—</b><span>可算风险县数</span></div>
+      <div><b id="k-vac">—</b><span>数据真空县数</span></div>
+      <div><b id="k-share">—</b><span>真空占 Top150 高风险</span></div>
+      <div><b>0.082</b><span>真空县均值 vs 其余 −0.053</span></div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Top 40 最该盯的县</h2>
+    <table id="tbl"><thead><tr>
+      <th>县</th><th>省</th><th>常住十年</th><th>2020自给率</th><th>老龄化%</th><th>复合风险</th><th>数据</th>
+    </tr></thead><tbody></tbody></table>
+  </div>
+
+  <div class="panel">
+    <h2>机制（由官方财政数据与媒体佐证，非推测）</h2>
+    <div class="note">
+      ① <b>财政塌方→统计公开能力衰退</b>：黑龙江 2023 一般公共预算自给率仅 24.2%，下辖市普遍 &lt;35%（大兴安岭 12.2%）；收缩城"麻雀虽小五脏俱全"、人均行政成本高，缺钱缺基层统计人才 → 公报/年鉴断更、不上网。<br>
+      ② <b>行政区划精简中→口径断裂</b>：伊春将 15 个市辖区压缩为 8 县、街道改镇；双鸭山宝山区（常住&lt;7.2万）撤街设镇。建制在变，历史分县数据对不齐。<br>
+      ③ <b>具名失真案例</b>：辽宁阜新 — 省政府官网<b>独缺 2013 年政府公报</b>、2014 年鉴"点开无数据"，叠加辽宁"数据挤水分"与频繁区划调整。<br>
+      ④ 官方 14 座"资源枯竭收缩城市"中，<b>鹤岗 / 双鸭山 / 七台河 / 伊春 4 座全部</b>落在数据难获取名单。
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="disc">
+      <b>诚实边界</b>：相关 ≠ 因果 ≠ 指控。缺数据与收缩<b>同源</b>（都因资源枯竭/衰退），本页不说"缺数据导致收缩"，更不指控任何具体地方隐瞒/腐败；仅记录有媒体佐证者（如阜新挤水分）。部分单元其实公开存在于区公报，只是逐县人工核受限——"拿不到"不等于"有问题"。指标为探索性（FCF #62/#63），可被证伪。
+    </div>
+  </div>
+</div>
+
+<script>
+let DATA=null,chart=null,mode='all';
+fetch('docs/assets/risk_data.json').then(r=>r.json()).then(j=>{DATA=j;init();fill();});
+function pts(){
+  return DATA.points.filter(p=>mode==='all'||p[3]===1).map(p=>({
+    name:p[4], value:[p[0],p[1],p[2]], data:p
+  }));
+}
+function render(){
+  chart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{formatter:q=>{const d=q.data.data;
+      return `<b>${d[4]}</b>（${d[5]}）<br>常住十年：${d[6]!=null?d[6]+'%':'—'}<br>复合风险：<b>${d[2].toFixed(2)}</b>${d[3]?'<br><span style="color:#ffb4ad">⚠ 分县户籍数据难公开</span>':''}`;}},
+    geo:{map:'china',roam:true,itemStyle:{areaColor:'#131b2b',borderColor:'#2a3550'},emphasis:{label:{show:false}}},
+    series:[{
+      type:'scatter',coordinateSystem:'geo',data:pts(),
+      symbolSize:v=>Math.min(4+Math.abs(v.value[2])*6,30),
+      itemStyle:{opacity:0.85,borderColor:'rgba(255,255,255,0.35)',borderWidth:0.3},
+      emphasis:{scale:1.5}
+    }],
+    visualMap:{show:true,min:-1.5,max:1.8,right:14,bottom:20,calculable:true,
+      text:['高风险','低'],textStyle:{color:'#9fb2d6'},
+      inRange:{color:['#3fa66b','#e7d59a','#d9534f','#8b1f1a']}}
+  });
+}
+function init(){
+  chart=echarts.init(document.getElementById('map'));
+  fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json').then(r=>r.json()).then(geo=>{
+    echarts.registerMap('china',geo);render();
+  }).catch(()=>{document.getElementById('map').innerHTML='<p style="color:#ff9a94;padding:20px">地图底图需联网加载（geo.datav.aliyun.com）；数据点已就绪 '+DATA.n+' 个。</p>';});
+}
+function fill(){
+  document.getElementById('k-n').textContent=DATA.n;
+  document.getElementById('k-vac').textContent=DATA.points.filter(p=>p[3]===1).length;
+  const s=[...DATA.points].sort((a,b)=>b[2]-a[2]).slice(0,150);
+  document.getElementById('k-share').textContent=(100*s.filter(p=>p[3]===1).length/150).toFixed(0)+'%';
+  const top=[...DATA.points].sort((a,b)=>b[2]-a[2]).slice(0,40);
+  document.querySelector('#tbl tbody').innerHTML=top.map(p=>
+    `<tr><td>${p[4]}</td><td>${p[5]}</td><td>${p[6]!=null?p[6]+'%':'—'}</td><td>${p[7]!=null?(p[7]*100).toFixed(0)+'%':'—'}</td><td>${p[8]!=null?p[8]:'—'}</td><td><b>${p[2].toFixed(2)}</b></td><td>${p[3]?'<span class="tag vac">真空</span>':''}</td></tr>`).join('');
+}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');mode=b.dataset.mode;render();
+});
+window.addEventListener('resize',()=>chart&&chart.resize());
+</script>
+</body>
+</html>
