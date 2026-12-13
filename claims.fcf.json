@@ -2056,7 +2056,9 @@
     "net_new": 217
    }
   },
-  "stop_conditions": "东城/西城I偏差>1%即证伪互证；出现重名串码即降级",
+  "stop_conditions": [
+   "东城/西城I偏差>1%即证伪互证；出现重名串码即降级"
+  ],
   "claimcheck": {
    "expect": {
     "source": "china-data-team-bucket-public S3 (WRI China, 署名引用)",
