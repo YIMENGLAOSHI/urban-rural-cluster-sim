@@ -1,0 +1,23 @@
+{
+ "record_id": "NR-2026-urbancal-pension-overbuild",
+ "domain": "城乡发展模型 · 收缩县养老",
+ "hypothesis": "收缩县养老床位绝对大增(+63.5%)暗示不顾人口流失过度建设养老设施。",
+ "zero_model": {
+  "definition": "对照=增长县同期床位增速; 超额才算乱建",
+  "statistic": "收缩vs增长床位增速中位差+bootstrap",
+  "threshold": "收缩县床位增速>增长县才支持过度建设"
+ },
+ "judgment": {
+  "verdict": "未通过",
+  "prereg_commit": "urban-rural-cluster-sim claims.fcf.json:PENSION.overbuild-REFUTED.2026-12",
+  "rule": "收缩县床位+63.5%<增长县+120.6%(差-57.2pp):无超额建设;真相是每千老人床位24.3<26.0,收缩县养老供给相对不足。"
+ },
+ "data_files": [
+  {
+   "name": "pension_mismatch.json",
+   "sha256": "3b1ac9e5b365002aba4e76721550c7f3bf83d291702829ecff488f0b949affdd",
+   "note": "数研养老床位+普查年龄,对照组"
+  }
+ ],
+ "registered_at": "2026-12-13"
+}

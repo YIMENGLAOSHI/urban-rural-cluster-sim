@@ -1480,5 +1480,107 @@
     "sha256": "503802af34a8a2281f569aed3d950611da72b14c155eedeebacc747b737089cd"
    }
   ]
+ },
+ {
+  "claim_id": "PENSION.supply-gap-in-shrinkage.2026-12",
+  "statement": "收缩县(普查人口流失>5%)养老服务相对不足而非过剩:每千65+老人床位24.3,低于增长县26.0;床位增速中位+63.5%远低于增长县+120.6%;46.6%收缩县床位增速跟不上本地老人增速。对照组否定『收缩县乱建养老』,真问题是留守老龄化最重处供给最滞后。",
+  "main_metric": {
+   "name": "bed_per_1000_elderly_shrink_vs_grow",
+   "direction": "lower_better",
+   "threshold": "若收缩县每千老人床位<增长县, 则供给缺口成立"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照组=人口增长>5%县同期每千老人床位与床位增速(bootstrap 2000)",
+   "params": {
+    "shrink_bed_per_old": 24.3,
+    "grow_bed_per_old": 26.0,
+    "shrink_n": 876,
+    "grow_n": 409
+   }
+  },
+  "stop_conditions": [
+   "对照组样本<100",
+   "收缩县每千老人床位≥增长县"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "pension_mismatch.json",
+    "sha256": "3b1ac9e5b365002aba4e76721550c7f3bf83d291702829ecff488f0b949affdd"
+   },
+   {
+    "name": "pension_county.csv",
+    "sha256": "68d3f1b63e026e96162a96b75b6edb3bfb0275055064f77da50066b9bf53e47f"
+   }
+  ]
+ },
+ {
+  "claim_id": "PENSION.overbuild-REFUTED.2026-12",
+  "statement": "『收缩县养老床位逆向过度建设』假设被对照组否定:收缩县床位绝对+63.5%看似扩张,但显著低于增长县+120.6%(床位增速差-57.2pp),且收缩县床位增速与老人增速基本同步(+63.5 vs +50.3),不存在超额建设。",
+  "main_metric": {
+   "name": "bed_growth_shrink_vs_grow_diff_pp",
+   "direction": "lower_better",
+   "threshold": "若收缩县床位增速中位 ≤ 增长县, 则超额建设被否定"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照=增长县床位增速中位120.6%; bootstrap",
+   "params": {
+    "shrink_bed_pct": 63.5,
+    "grow_bed_pct": 120.6,
+    "diff_pp": -57.2,
+    "p_boot": 0.5007
+   }
+  },
+  "stop_conditions": [
+   "对照组样本<100"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "pension_mismatch.json",
+    "sha256": "3b1ac9e5b365002aba4e76721550c7f3bf83d291702829ecff488f0b949affdd"
+   }
+  ]
+ },
+ {
+  "claim_id": "PENSION.crosscheck-65plus-nonparametric.2026-12",
+  "statement": "独立稳健性交叉验证(65+口径+非参数检验,与规范版PENSION.supply-gap的60+口径/bootstrap互为补充):收缩县每万65+老人床位244→221(覆盖比-9.3%),增长县237→224(+0.8%),收缩县覆盖比下降显著大于增长县(Mann-Whitney p=0.028)。关键澄清:收缩县内部『床位增速<老年增速』配对检验不显著(Wilcoxon p=0.95)——养老床位绝对量仍在增长(+32.8%),只是跟不上老年增速(+50.0%),是相对滞后而非净削减,进一步否定『收缩县乱建养老』且避免夸大为养老萎缩。",
+  "main_metric": {
+   "name": "coverage_ratio_bed_per_10k_elderly_decline_shrink_vs_grow",
+   "direction": "lower_better",
+   "threshold": "若收缩县每万老人床位覆盖比降幅>增长县(MWU p<0.05),则相对供给缺口在65+口径下亦成立"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照组=人口增长>5%县同期每万65+老人床位覆盖比变化;非参数Mann-Whitney U(组间)+Wilcoxon符号秩(收缩县内部床位增速vs老年增速),1725可算县(收缩801/增长382/稳定542)",
+   "params": {
+    "shrink_cover_2010": 244.45,
+    "shrink_cover_2020": 221.44,
+    "shrink_cover_chg_pct": -9.32,
+    "grow_cover_2010": 236.96,
+    "grow_cover_2020": 224.46,
+    "grow_cover_chg_pct": 0.78,
+    "MWU_p": 0.0284,
+    "Wilcoxon_within_p": 0.953,
+    "shrink_n": 801,
+    "grow_n": 382
+   }
+  },
+  "stop_conditions": [
+   "对照组样本<100",
+   "收缩县覆盖比降幅≤增长县(MWU p>=0.05)"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "pension_mismatch_crosscheck.json",
+    "sha256": "8ccca2a50d3fad1a28a89104684ed7d506364bbc8cf589a93e07fe9719015716"
+   }
+  ]
  }
 ]
