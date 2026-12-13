@@ -2036,13 +2036,11 @@
   "evidence": [
    {
     "name": "wri_census.xlsx",
-    "sha256": "32b85f98185a98a8603f2f854642f88a8c9a103ebc13cc8367da9e36f0829a61",
-    "kind": "open_source_xlsx"
+    "sha256": "32b85f98185a98a8603f2f854642f88a8c9a103ebc13cc8367da9e36f0829a61"
    },
    {
     "name": "G_county_2020_v7_wri.csv",
-    "sha256": "737458e13fcba4f5ac2a13026b61f0969cf09ae6c9de787c0aaffee6649d88c2",
-    "kind": "panel"
+    "sha256": "737458e13fcba4f5ac2a13026b61f0969cf09ae6c9de787c0aaffee6649d88c2"
    }
   ],
   "zero_model": {
