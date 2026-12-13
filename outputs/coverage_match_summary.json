@@ -1,0 +1,13 @@
+{
+ "base_counties": 2779,
+ "I2020_avail_after_zonestrip": 2727,
+ "I2010_avail": 2499,
+ "H2020_avail_by_code": 2562,
+ "H2010_avail": 2529,
+ "G2020_current": 2259,
+ "both_I_and_H_present": 2519,
+ "recoverable_G2020_by_matching_fix": 295,
+ "G2020_ceiling_after_matching_fix": 2554,
+ "need_new_coded_table_I_and_H_both_absent": 9,
+ "I2020_only_need_new_table": 52
+}

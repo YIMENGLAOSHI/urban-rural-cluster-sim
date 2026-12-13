@@ -1,38 +1,49 @@
 {
-  "version": "v2.0",
-  "date": "2026-12-12",
-  "口径核定": "国家统计局2024-04-11答复:2010/2020县内迁入定义一致,省内迁入口径有可比基础",
-  "2010_special": "设区市内部跨区流动须扣\"其中市辖区内人户分离人口\"(地理学报2017核算研究),原始/校正两列都保留",
-  "three_tables": {
-    "inflow_raw_2010": "六普各县原始迁入分类",
-    "inflow_raw_2020": "七普各县原始迁入分类",
-    "inflow_panel_2010_2020": "区划统一+跨县迁入+推算流出+净迁移"
-  },
-  "core_relation": "estimated_outflow=(intra+inter−correction)−(resident−registered)",
-  "three_preserved_rules": [
-    "R1 2010市辖区人户分离校正(两列保留)",
-    "R2 常住/户籍不同来源口径标记",
-    "R3 行政区划撤并不当迁移(method_break/boundary_change)"
-  ],
-  "sources_located": {
-    "2010": "中国2010年人口普查分县资料 表3(下载页已定位,积分制)",
-    "2020": "中国人口普查分县资料—2020 表3(下载页已定位,积分制)",
-    "geodata": "地球系统数据中心分县数据集(需订单审核)"
-  },
-  "current_status": "口径已核验;原表已定位;完整数字表尚未提取——不伪装完成",
-  "templates": [
-    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2010_TEMPLATE.csv",
-    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2020_TEMPLATE.csv",
-    "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_panel_2010_2020_TEMPLATE.csv"
-  ],
-  "selftest": {
-    "selftest_pass": true,
-    "checks": {
-      "A流出10": true,
-      "B2010校正后流出10": true,
-      "C负流出不截断": true,
-      "D撤并标记": true,
-      "total_inflow含local": true
-    }
+ "version": "v2.0",
+ "date": "2026-12-12",
+ "口径核定": "国家统计局2024-04-11答复:2010/2020县内迁入定义一致,省内迁入口径有可比基础",
+ "2010_special": "设区市内部跨区流动须扣\"其中市辖区内人户分离人口\"(地理学报2017核算研究),原始/校正两列都保留",
+ "three_tables": {
+  "inflow_raw_2010": "六普各县原始迁入分类",
+  "inflow_raw_2020": "七普各县原始迁入分类",
+  "inflow_panel_2010_2020": "区划统一+跨县迁入+推算流出+净迁移"
+ },
+ "core_relation": "estimated_outflow=(intra+inter−correction)−(resident−registered)",
+ "three_preserved_rules": [
+  "R1 2010市辖区人户分离校正(两列保留)",
+  "R2 常住/户籍不同来源口径标记",
+  "R3 行政区划撤并不当迁移(method_break/boundary_change)"
+ ],
+ "sources_located": {
+  "2010": "中国2010年人口普查分县资料 表3(下载页已定位,积分制)",
+  "2020": "中国人口普查分县资料—2020 表3(下载页已定位,积分制)",
+  "geodata": "地球系统数据中心分县数据集(需订单审核)"
+ },
+ "current_status": "口径已核验;原表已定位;完整数字表尚未提取——不伪装完成",
+ "templates": [
+  "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2010_TEMPLATE.csv",
+  "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_raw_2020_TEMPLATE.csv",
+  "D:\\_urbansim_work\\urban_rural_cluster_sim\\panel\\inflow_panel_2010_2020_TEMPLATE.csv"
+ ],
+ "selftest": {
+  "selftest_pass": true,
+  "checks": {
+   "A流出10": true,
+   "B2010校正后流出10": true,
+   "C负流出不截断": true,
+   "D撤并标记": true,
+   "total_inflow含local": true
   }
+ },
+ "comparability_authority": {
+  "source": "国家统计局人口和就业统计司 公众咨询答复",
+  "date": "2024-04-11",
+  "url": "https://www.stats.gov.cn/hd/lyzx/zxgk/202405/t20240524_1954127.html",
+  "ruling": [
+   "2010 与 2020“本县(市、区)”口径一致，均按短表汇总，指标可比较",
+   "“本县(市、区)”+“本省其他县(市、区)”合计＝省内迁入人口",
+   "2000 口径不同，不可与 2010/2020 直接比"
+  ],
+  "effect": "两期 dG(2010↔2020) 的可比性从“假设”升级为“有官方出处”"
+ }
 }

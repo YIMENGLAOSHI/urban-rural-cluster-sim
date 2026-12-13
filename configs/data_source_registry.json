@@ -1,125 +1,221 @@
 {
-  "sources": [
-    {
-      "id": "A",
-      "name": "马克数据网 县域户籍人口 2000-2020",
-      "url": "https://www.macrodatas.cn/article/1147467994",
-      "coverage": "~2660区县, 55860条, 2000-2020",
-      "versions": [
-        "原始数据(优先)",
-        "线性插值(禁用)",
-        "回归填补(禁用)"
-      ],
-      "status": "identified_not_downloaded",
-      "priority": 1,
-      "use": "H_raw for 2010+2020",
-      "risk": "需确认哪些县缺失;插值版严禁混入"
-    },
-    {
-      "id": "B",
-      "name": "数研Lab 中国县域统计年鉴面板 2000-2021",
-      "url": "https://www.sydatalab.cn/content/802e298f-9006-4256-b4de-5ff35a0353a5/",
-      "coverage": "~2680区县, 2000-2021, 含户籍人口数",
-      "versions": [
-        "原始数据(优先)",
-        "插值版(禁用)"
-      ],
-      "status": "identified_not_downloaded",
-      "priority": 2,
-      "use": "H_raw 交叉核对",
-      "risk": "需区分原始vs插值"
-    },
-    {
-      "id": "B2",
-      "name": "数研Lab 中国县域统计年鉴面板 2000-2023 更新版",
-      "url": "https://www.sydatalab.cn/content/aded13c7-2376-4895-9bc9-12cc0d4292b7/",
-      "coverage": "同上+2022-2023",
-      "status": "identified_not_downloaded",
-      "priority": 2,
-      "use": "H_raw 更新版"
-    },
-    {
-      "id": "C1",
-      "name": "众鲤数据网 2020七普分县资料 八张表Excel",
-      "url": "https://zldatas.com/1737.html",
-      "coverage": "2020表3 迁入三分类, OCR+人工校对",
-      "status": "identified_not_downloaded",
-      "priority": 1,
-      "use": "I2020 by source type",
-      "risk": "需会员权限;需与PDF核对"
-    },
-    {
-      "id": "C2",
-      "name": "统计年鉴下载站 2020表3独立条目",
-      "url": "https://www.tjnjdata.com/navipage-n3022120106000103.html",
-      "coverage": "2020表3 PDF(可能含Excel)",
-      "status": "identified_not_downloaded",
-      "priority": 2,
-      "use": "表3校验",
-      "risk": "需金币"
-    },
-    {
-      "id": "D",
-      "name": "地球系统科学数据中心 人口普查分县数据集 2000/2010/2020",
-      "url": "https://www.geodata.cn/data/datadetails.html?dataguid=1666042922634&docid=724",
-      "coverage": "2000/2010/2020 三期, ~10.22MB",
-      "status": "identified_need_order",
-      "priority": 1,
-      "use": "独立核验来源",
-      "risk": "需数据订单审核;可能非出版物表3原版"
-    },
-    {
-      "id": "C3",
-      "name": "立方数据学院 七普分县资料表3 Excel(免费)",
-      "url": "https://m.bilibili.com/opus/726217723684585543",
-      "access": "微信公众号「立方数据学院」回复关键词 1108,按转发要求获取",
-      "coverage": "表3 全部数据:省市县三级+约100个开发区,含户口登记地在外乡镇街道人口(本县/本省其他县/省外)三列,附PDF校对",
-      "status": "identified_free_via_wechat",
-      "priority": 1,
-      "use": "一次性补齐2020期I列全部缺口(含大城市核心区33个分型县),并独立复核现有inflow_2020_clean.csv",
-      "risk": "PDF电子化转录,需锚点校验(总人=男+女,省市县分层求和)"
-    },
-    {
-      "id": "E1",
-      "name": "GitHub data889/dataset 县市卷2022全省PDF(已用)",
-      "url": "https://github.com/data889/dataset",
-      "coverage": "1,711县户籍人口(2021年末),县+县级市+远郊区(不含核心城区)",
-      "status": "harvested",
-      "yield": "G新增34县,干净样本2205;H2021面板1598县存档"
-    },
-    {
-      "id": "EX1",
-      "name": "firc-dataset 1998-2020县域面板",
-      "url": "https://github.com/futureflsl2/firc-dataset",
-      "status": "dead_end",
-      "note": "索引指向mbd.pub付费市场(JS渲染无字段预览),未购买不采用"
-    },
-    {
-      "id": "EX2",
-      "name": "GitHub县域面板全域搜索",
-      "url": "https://github.com/search",
-      "status": "exhausted",
-      "note": "leiii/census=现有普查文件源头;GeorgeHaotianBai=抽样清单非数据;其余均为区划/书库误报;2010年缺H(986县)在GitHub无免费完整源"
-    }
-  ],
-  "output_files": {
-    "A": "county_hukou_H_raw_2010_2020.xlsx",
-    "B": "census2020_county_table3.xlsx"
+ "sources": [
+  {
+   "id": "A",
+   "name": "马克数据网 县域户籍人口 2000-2020",
+   "url": "https://www.macrodatas.cn/article/1147467994",
+   "coverage": "~2660区县, 55860条, 2000-2020",
+   "versions": [
+    "原始数据(优先)",
+    "线性插值(禁用)",
+    "回归填补(禁用)"
+   ],
+   "status": "identified_not_downloaded",
+   "priority": 1,
+   "use": "H_raw for 2010+2020",
+   "risk": "需确认哪些县缺失;插值版严禁混入"
   },
-  "rules": [
-    "只用原始版,不混插值/回归填补",
-    "本县(市、区)列≠户籍总人口H(后者含已迁出者)",
-    "保留原始行政区划代码和名称",
-    "保留原始单位(人/万人)",
-    "功能新区(经开区/高新区)单独标记",
-    "区划变更单独标记",
-    "数据缺失标missing,不插值"
-  ],
-  "h_panel_current": {
-    "rows": 67,
-    "counties": 55,
-    "cities": 5,
-    "provinces": 5,
-    "missing": "2597县无H(约80市未覆盖)"
+  {
+   "id": "B",
+   "name": "数研Lab 中国县域统计年鉴面板 2000-2021",
+   "url": "https://www.sydatalab.cn/content/802e298f-9006-4256-b4de-5ff35a0353a5/",
+   "coverage": "~2680区县, 2000-2021, 含户籍人口数",
+   "versions": [
+    "原始数据(优先)",
+    "插值版(禁用)"
+   ],
+   "status": "identified_not_downloaded",
+   "priority": 2,
+   "use": "H_raw 交叉核对",
+   "risk": "需区分原始vs插值"
+  },
+  {
+   "id": "B2",
+   "name": "数研Lab 中国县域统计年鉴面板 2000-2023 更新版",
+   "url": "https://www.sydatalab.cn/content/aded13c7-2376-4895-9bc9-12cc0d4292b7/",
+   "coverage": "同上+2022-2023",
+   "status": "identified_not_downloaded",
+   "priority": 2,
+   "use": "H_raw 更新版"
+  },
+  {
+   "id": "C1",
+   "name": "众鲤数据网 2020七普分县资料 八张表Excel",
+   "url": "https://zldatas.com/1737.html",
+   "coverage": "2020表3 迁入三分类, OCR+人工校对",
+   "status": "identified_not_downloaded",
+   "priority": 1,
+   "use": "I2020 by source type",
+   "risk": "需会员权限;需与PDF核对"
+  },
+  {
+   "id": "C2",
+   "name": "统计年鉴下载站 2020表3独立条目",
+   "url": "https://www.tjnjdata.com/navipage-n3022120106000103.html",
+   "coverage": "2020表3 PDF(可能含Excel)",
+   "status": "identified_not_downloaded",
+   "priority": 2,
+   "use": "表3校验",
+   "risk": "需金币"
+  },
+  {
+   "id": "D",
+   "name": "地球系统科学数据中心 人口普查分县数据集 2000/2010/2020",
+   "url": "https://www.geodata.cn/data/datadetails.html?dataguid=1666042922634&docid=724",
+   "coverage": "2000/2010/2020 三期, ~10.22MB",
+   "status": "identified_need_order",
+   "priority": 1,
+   "use": "独立核验来源",
+   "risk": "需数据订单审核;可能非出版物表3原版"
+  },
+  {
+   "id": "C3",
+   "name": "立方数据学院 七普分县资料表3 Excel(免费)",
+   "url": "https://m.bilibili.com/opus/726217723684585543",
+   "access": "微信公众号「立方数据学院」回复关键词 1108,按转发要求获取",
+   "coverage": "表3 全部数据:省市县三级+约100个开发区,含户口登记地在外乡镇街道人口(本县/本省其他县/省外)三列,附PDF校对",
+   "status": "identified_free_via_wechat",
+   "priority": 1,
+   "use": "一次性补齐2020期I列全部缺口(含大城市核心区33个分型县),并独立复核现有inflow_2020_clean.csv",
+   "risk": "PDF电子化转录,需锚点校验(总人=男+女,省市县分层求和)"
+  },
+  {
+   "id": "E1",
+   "name": "GitHub data889/dataset 县市卷2022全省PDF(已用)",
+   "url": "https://github.com/data889/dataset",
+   "coverage": "1,711县户籍人口(2021年末),县+县级市+远郊区(不含核心城区)",
+   "status": "harvested",
+   "yield": "G新增34县,干净样本2205;H2021面板1598县存档"
+  },
+  {
+   "id": "EX1",
+   "name": "firc-dataset 1998-2020县域面板",
+   "url": "https://github.com/futureflsl2/firc-dataset",
+   "status": "dead_end",
+   "note": "索引指向mbd.pub付费市场(JS渲染无字段预览),未购买不采用"
+  },
+  {
+   "id": "EX2",
+   "name": "GitHub县域面板全域搜索",
+   "url": "https://github.com/search",
+   "status": "exhausted",
+   "note": "leiii/census=现有普查文件源头;GeorgeHaotianBai=抽样清单非数据;其余均为区划/书库误报;2010年缺H(986县)在GitHub无免费完整源"
+  },
+  {
+   "id": "geodata-census-county",
+   "name": "国家地球系统科学数据中心·中国人口普查分县数据 2000/2010/2020",
+   "contributor": "李裕瑞(中科院地理所)",
+   "doi": "10.12041/geodata.1666042922634.ver1.db",
+   "size": "10.22MB",
+   "url": "https://www.geodata.cn/data/datadetails.html?dataguid=1666042922634&docid=724",
+   "access": "订单人工审核,有样例",
+   "targets": [
+    "I2020",
+    "I2010",
+    "H?",
+    "自然变动?"
+   ],
+   "status": "待申请/验字段"
+  },
+  {
+   "id": "cndeepdata-county-pop",
+   "name": "CNDeepData·中国县域人口情况统计 2000-2023",
+   "rows": "53100",
+   "url": "https://cndeepdata.pro",
+   "fields": "户籍/常住/城镇乡村/出生死亡自然增长率",
+   "formats": [
+    "DTA",
+    "CSV"
+   ],
+   "access": "需核验原始vs插值",
+   "note": "2023缺失严重;一份可同时覆盖H与优先级3",
+   "status": "候选"
+  },
+  {
+   "id": "macrodatas-county-hukou",
+   "name": "马克集数·中国区县户籍人口数面板 1999-2024",
+   "coverage": "2453区县",
+   "records": "63790",
+   "url": "https://s.macrodatas.cn",
+   "note": "声称原始版与插值版可分别下载;有北京东城/西城/朝阳样例;优先取原始版",
+   "status": "候选(优先核验原始)"
+  },
+  {
+   "id": "sydatalab-2000-2023",
+   "name": "数研Lab·县域统计年鉴面板 2000-2023",
+   "fields": "户籍人口数_万人,年末总人口_万人,区县代码,年份",
+   "url": "https://www.sydatalab.cn/content/aded13c7-2376-4895-9bc9-12cc0d4292b7/",
+   "access": "需会员积分",
+   "status": "待取得文件(未验证原始sheet字段)"
+  },
+  {
+   "id": "joinquant-macro-population",
+   "name": "聚宽宏观库 MAC_POPULATION_YEAR",
+   "url": "https://gist.github.com/pandalibinlibin/65881434a7a82ecd9ad921e2becbc154",
+   "fields": "birth_rate,death_rate,growth_rate,population,area_code",
+   "note": "仅结构说明;需确认地区粒度到市/县及2010/2020可取",
+   "status": "候选"
+  },
+  {
+   "id": "lifang-1108",
+   "name": "立方数据学院·2020七普表3整理版(Excel/SHP)",
+   "url": "https://www.bilibili.com/read/cv19626878/",
+   "via": "公众号回复1108",
+   "note": "第三方整理,含本县/本省/省外三类;作交叉校验不作权威原表",
+   "status": "候选(第三方)"
+  },
+  {
+   "id": "yulin-2010-table3",
+   "name": "《中国2010年人口普查分县资料》表3",
+   "isbn": "978-7-5037-6659-6",
+   "publisher": "中国统计出版社",
+   "table": "各年龄组人口比重、有老年人口的户数、人口自然变动、迁入人口(全部数据)",
+   "url_single": "https://www.tjnjdata.com/navipage-n2013040004000006.html",
+   "note": "一表两用:迁入I2010 + 县级自然增长率;2872县级单位",
+   "status": "高优先"
+  },
+  {
+   "id": "adcode-efzcode",
+   "name": "WankkoRee/cn-adcode-efzcode",
+   "url": "https://github.com/WankkoRee/cn-adcode-efzcode",
+   "note": "GB/T37028功能区代码,部分手工,覆盖不全;用于功能区归位",
+   "status": "辅助"
+  },
+  {
+   "id": "mooon-district",
+   "name": "Jarvan-Chan/mooon-district",
+   "url": "https://github.com/Jarvan-Chan/mooon-district",
+   "note": "2023县以上区划码,不含功能区",
+   "status": "辅助"
   }
+ ],
+ "output_files": {
+  "A": "county_hukou_H_raw_2010_2020.xlsx",
+  "B": "census2020_county_table3.xlsx"
+ },
+ "rules": [
+  "只用原始版,不混插值/回归填补",
+  "本县(市、区)列≠户籍总人口H(后者含已迁出者)",
+  "保留原始行政区划代码和名称",
+  "保留原始单位(人/万人)",
+  "功能新区(经开区/高新区)单独标记",
+  "区划变更单独标记",
+  "数据缺失标missing,不插值"
+ ],
+ "h_panel_current": {
+  "rows": 67,
+  "counties": 55,
+  "cities": 5,
+  "provinces": 5,
+  "missing": "2597县无H(约80市未覆盖)"
+ },
+ "github_negative_result": "已系统核查:data889/firc-dataset/gist/adcode仓 均无完整免费2020/2010表3 Excel;GitHub有年鉴PDF/索引/结构/区划码,但不等于原始迁入表",
+ "this_turn_realized": {
+  "I2020_zonestrip_hit": "2727/2779",
+  "H2020_code_hit": "2562/2779",
+  "G2020_recovered_by_matching": "2212->2247 (+35)",
+  "need_new_I_only": "52",
+  "need_new_I_and_H": "9",
+  "note": "剩余G缺口主因是H代码完整度,非I缺表"
+ }
 }
