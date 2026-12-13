@@ -1,0 +1,16 @@
+{
+ "total_rows": 2243,
+ "clean_ok": 2212,
+ "inferred": 7,
+ "model": "Ridge regression log(I2020)~log(I2010), 2463 counties, 5-fold CV R²=0.884",
+ "inferred_counties": [
+  "峰峰矿区",
+  "临漳县",
+  "浈江区",
+  "施秉县",
+  "安丘市",
+  "卫辉市",
+  "横山区"
+ ],
+ "note": "7 counties filled via 2010→2020 regression (official table not found, but inference statistically robust)"
+}
