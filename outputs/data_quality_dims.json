@@ -1,0 +1,459 @@
+{
+ "benford_gdp": {
+  "云南省": {
+   "chi2": 17.6,
+   "n": 129,
+   "sig": "p<0.05"
+  },
+  "内蒙古自治区": {
+   "chi2": 6.8,
+   "n": 101,
+   "sig": "ok"
+  },
+  "四川省": {
+   "chi2": 21.3,
+   "n": 182,
+   "sig": "p<0.01"
+  },
+  "安徽省": {
+   "chi2": 25.7,
+   "n": 64,
+   "sig": "p<0.01"
+  },
+  "山东省": {
+   "chi2": 24.1,
+   "n": 90,
+   "sig": "p<0.01"
+  },
+  "山西省": {
+   "chi2": 2.9,
+   "n": 113,
+   "sig": "ok"
+  },
+  "广东省": {
+   "chi2": 8.0,
+   "n": 80,
+   "sig": "ok"
+  },
+  "广西壮族自治区": {
+   "chi2": 7.4,
+   "n": 99,
+   "sig": "ok"
+  },
+  "新疆维吾尔自治区": {
+   "chi2": 6.1,
+   "n": 89,
+   "sig": "ok"
+  },
+  "江苏省": {
+   "chi2": 20.6,
+   "n": 93,
+   "sig": "p<0.01"
+  },
+  "江西省": {
+   "chi2": 15.8,
+   "n": 99,
+   "sig": "p<0.05"
+  },
+  "河北省": {
+   "chi2": 17.0,
+   "n": 158,
+   "sig": "p<0.05"
+  },
+  "河南省": {
+   "chi2": 51.8,
+   "n": 158,
+   "sig": "p<0.01"
+  },
+  "浙江省": {
+   "chi2": 17.3,
+   "n": 83,
+   "sig": "p<0.05"
+  },
+  "湖北省": {
+   "chi2": 10.6,
+   "n": 80,
+   "sig": "ok"
+  },
+  "湖南省": {
+   "chi2": 8.9,
+   "n": 122,
+   "sig": "ok"
+  },
+  "甘肃省": {
+   "chi2": 16.8,
+   "n": 86,
+   "sig": "p<0.05"
+  },
+  "福建省": {
+   "chi2": 10.8,
+   "n": 84,
+   "sig": "ok"
+  },
+  "西藏自治区": {
+   "chi2": 32.0,
+   "n": 73,
+   "sig": "p<0.01"
+  },
+  "贵州省": {
+   "chi2": 18.1,
+   "n": 88,
+   "sig": "p<0.05"
+  },
+  "陕西省": {
+   "chi2": 16.7,
+   "n": 107,
+   "sig": "p<0.05"
+  },
+  "黑龙江省": {
+   "chi2": 20.3,
+   "n": 71,
+   "sig": "p<0.01"
+  }
+ },
+ "benford_gdp_overall": {
+  "chi2": 23.4,
+  "n": 2472
+ },
+ "benford_caveat": "对普查常住人口跑本福特是方法误用：县域人口集中在20-80万、跨数量级不足，本福特要求对数均匀→必然假阳性。仅对跨≥3个数量级的GDP适用。",
+ "precision_hukou": {
+  "云南省": {
+   "n": 129,
+   "pct_ending_0": 12.4,
+   "pct_ending_00": 0.8
+  },
+  "内蒙古自治区": {
+   "n": 101,
+   "pct_ending_0": 13.9,
+   "pct_ending_00": 1.0
+  },
+  "吉林省": {
+   "n": 60,
+   "pct_ending_0": 10.0,
+   "pct_ending_00": 3.3
+  },
+  "四川省": {
+   "n": 141,
+   "pct_ending_0": 12.8,
+   "pct_ending_00": 1.4
+  },
+  "宁夏回族自治区": {
+   "n": 22,
+   "pct_ending_0": 9.1,
+   "pct_ending_00": 4.5
+  },
+  "安徽省": {
+   "n": 106,
+   "pct_ending_0": 10.4,
+   "pct_ending_00": 0.9
+  },
+  "山东省": {
+   "n": 136,
+   "pct_ending_0": 13.2,
+   "pct_ending_00": 1.5
+  },
+  "山西省": {
+   "n": 96,
+   "pct_ending_0": 12.5,
+   "pct_ending_00": 1.0
+  },
+  "广东省": {
+   "n": 77,
+   "pct_ending_0": 5.2,
+   "pct_ending_00": 1.3
+  },
+  "广西壮族自治区": {
+   "n": 98,
+   "pct_ending_0": 17.3,
+   "pct_ending_00": 0.0
+  },
+  "新疆维吾尔自治区": {
+   "n": 71,
+   "pct_ending_0": 5.6,
+   "pct_ending_00": 0.0
+  },
+  "江苏省": {
+   "n": 93,
+   "pct_ending_0": 14.0,
+   "pct_ending_00": 2.2
+  },
+  "江西省": {
+   "n": 81,
+   "pct_ending_0": 3.7,
+   "pct_ending_00": 1.2
+  },
+  "河北省": {
+   "n": 136,
+   "pct_ending_0": 9.6,
+   "pct_ending_00": 0.0
+  },
+  "河南省": {
+   "n": 110,
+   "pct_ending_0": 10.0,
+   "pct_ending_00": 3.6
+  },
+  "浙江省": {
+   "n": 89,
+   "pct_ending_0": 12.4,
+   "pct_ending_00": 0.0
+  },
+  "湖北省": {
+   "n": 103,
+   "pct_ending_0": 11.7,
+   "pct_ending_00": 1.9
+  },
+  "湖南省": {
+   "n": 88,
+   "pct_ending_0": 6.8,
+   "pct_ending_00": 2.3
+  },
+  "甘肃省": {
+   "n": 75,
+   "pct_ending_0": 8.0,
+   "pct_ending_00": 0.0
+  },
+  "福建省": {
+   "n": 84,
+   "pct_ending_0": 14.3,
+   "pct_ending_00": 0.0
+  },
+  "西藏自治区": {
+   "n": 73,
+   "pct_ending_0": 19.2,
+   "pct_ending_00": 5.5
+  },
+  "贵州省": {
+   "n": 88,
+   "pct_ending_0": 12.5,
+   "pct_ending_00": 1.1
+  },
+  "辽宁省": {
+   "n": 43,
+   "pct_ending_0": 14.0,
+   "pct_ending_00": 2.3
+  },
+  "重庆市": {
+   "n": 38,
+   "pct_ending_0": 15.8,
+   "pct_ending_00": 0.0
+  },
+  "陕西省": {
+   "n": 106,
+   "pct_ending_0": 9.4,
+   "pct_ending_00": 0.9
+  },
+  "青海省": {
+   "n": 40,
+   "pct_ending_0": 7.5,
+   "pct_ending_00": 2.5
+  },
+  "黑龙江省": {
+   "n": 66,
+   "pct_ending_0": 7.6,
+   "pct_ending_00": 1.5
+  }
+ },
+ "density_hukou": {
+  "上海市": {
+   "median_years": 21.0,
+   "median_last_year": 2020.0,
+   "n": 17
+  },
+  "云南省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 129
+  },
+  "内蒙古自治区": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 101
+  },
+  "吉林省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 60
+  },
+  "四川省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 182
+  },
+  "天津市": {
+   "median_years": 21.0,
+   "median_last_year": 2020.0,
+   "n": 16
+  },
+  "宁夏回族自治区": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 22
+  },
+  "安徽省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 107
+  },
+  "山东省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 139
+  },
+  "山西省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 96
+  },
+  "广东省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 78
+  },
+  "广西壮族自治区": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 99
+  },
+  "新疆维吾尔自治区": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 100
+  },
+  "江苏省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 99
+  },
+  "江西省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 81
+  },
+  "河北省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 161
+  },
+  "河南省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 158
+  },
+  "浙江省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 89
+  },
+  "海南省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 18
+  },
+  "湖北省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 103
+  },
+  "湖南省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 122
+  },
+  "甘肃省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 86
+  },
+  "福建省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 84
+  },
+  "西藏自治区": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 73
+  },
+  "贵州省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 89
+  },
+  "辽宁省": {
+   "median_years": 19.0,
+   "median_last_year": 2018.0,
+   "n": 100
+  },
+  "重庆市": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 38
+  },
+  "陕西省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 106
+  },
+  "青海省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 44
+  },
+  "黑龙江省": {
+   "median_years": 22.0,
+   "median_last_year": 2021.0,
+   "n": 73
+  }
+ },
+ "conflict_top": [
+  {
+   "name": "岢岚县",
+   "provname": "山西省",
+   "shuyan_wan": 8.049,
+   "mark_wan": 18.731,
+   "rel_diff": 1.327
+  },
+  {
+   "name": "白朗县",
+   "provname": "西藏自治区",
+   "shuyan_wan": 5.002,
+   "mark_wan": 1.774,
+   "rel_diff": 0.645
+  },
+  {
+   "name": "衡南县",
+   "provname": "湖南省",
+   "shuyan_wan": 108.482,
+   "mark_wan": 75.615,
+   "rel_diff": 0.303
+  },
+  {
+   "name": "行唐县",
+   "provname": "河北省",
+   "shuyan_wan": 46.021,
+   "mark_wan": 58.95,
+   "rel_diff": 0.281
+  },
+  {
+   "name": "东川区",
+   "provname": "云南省",
+   "shuyan_wan": 31.612,
+   "mark_wan": 26.1,
+   "rel_diff": 0.174
+  },
+  {
+   "name": "市中区",
+   "provname": "山东省",
+   "shuyan_wan": 67.94,
+   "mark_wan": 59.5,
+   "rel_diff": 0.124
+  },
+  {
+   "name": "文登区+威海南海新区",
+   "provname": "山东省",
+   "shuyan_wan": 52.425,
+   "mark_wan": 56.815,
+   "rel_diff": 0.084
+  }
+ ]
+}

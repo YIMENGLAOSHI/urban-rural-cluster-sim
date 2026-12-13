@@ -2121,5 +2121,30 @@
     "sha256": "f938b5aa30a0a4fe42e3d57ef6066f830ddf9b2d92bf37f8ff052f7038019ed8"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.data-latency-liaoning-anomaly",
+  "statement": "数研县域面板中,辽宁各县户籍序列中位最新年份为2018,较其余大省(普遍2021)系统性滞约3年;该滞后与辽宁\"数据挤水分\"报道、阜新公报缺失、多座资源枯竭收缩城三项独立事实互咬合。同时数研户籍\"末位0\"占比9-14%(≈随机基线),无粗制整数造假指纹(诚实阴性结论);对普查人口的本福特检验系方法误用已公开纠偏。",
+  "main_metric": {
+   "name": "liaoning_median_last_year_gap",
+   "direction": "higher_better",
+   "threshold": "辽宁中位最晚年比全国低>=2年"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "辽宁与其他省数据滞后无差异"
+  },
+  "stop_conditions": [
+   "若查明滞后仅因数研该面板收录口径而非辽宁官方断更,则降级为源侧问题",
+   "末位0比例若接近随机则精度维度证伪造假指纹"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "data_quality_dims.json",
+    "sha256": "8c8e769425b817658e3d82e4a9e4d15dbe42e068d2f26ef461aaf4b3828cfc7e"
+   }
+  ]
  }
 ]
