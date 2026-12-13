@@ -2054,8 +2054,7 @@
      "西城区"
     ],
     "net_new": 217
-   },
-   "direction": "higher_better"
+   }
   },
   "stop_conditions": "东城/西城I偏差>1%即证伪互证；出现重名串码即降级",
   "claimcheck": {
