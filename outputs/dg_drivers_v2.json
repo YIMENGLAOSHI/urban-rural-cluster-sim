@@ -1,0 +1,22 @@
+{
+ "r2": 0.2585,
+ "n": 1648,
+ "coefs": {
+  "log_pop": 10.153,
+  "pop_chg": -0.187,
+  "aging_delta": -0.303,
+  "work20": -0.114
+ },
+ "high_means": {
+  "log_pop": 1.79,
+  "pop_chg": -9.77,
+  "aging_delta": 6.12,
+  "work20": 58.86
+ },
+ "low_means": {
+  "log_pop": 1.39,
+  "pop_chg": 5.93,
+  "aging_delta": 4.56,
+  "work20": 63.29
+ }
+}
