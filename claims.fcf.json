@@ -2097,5 +2097,29 @@
     "sha256": "e8fec682046ed972dc991f74abbdaae74741cadcfe4abd7a03c43fddcb8f97b5"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.composite-risk-vacuum-overlap",
+  "statement": "每县复合风险指数(收缩深度+财政自给率及其降幅+老龄化+ΔG,z均值,含财政合理性护栏)对2251县排序:数据真空城市辖县复合风险均值0.082>其余-0.053,且在Top150高风险县中占33(22%,远高于其总体占比~5%)。即最该治理的县与最难拿到公开数据的县高度重叠,数据缺失本身是风险信号。",
+  "main_metric": {
+   "name": "vacuum_share_in_top150",
+   "direction": "higher_better",
+   "threshold": ">=15%"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "真空县与高风险县无重叠(真空在Top150占比≈其在全体占比)"
+  },
+  "stop_conditions": [
+   "真空在Top150占比与全体占比无显著差即证伪"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "composite_risk_index.csv",
+    "sha256": "f938b5aa30a0a4fe42e3d57ef6066f830ddf9b2d92bf37f8ff052f7038019ed8"
+   }
+  ]
  }
 ]
