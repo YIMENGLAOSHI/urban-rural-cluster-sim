@@ -1,0 +1,173 @@
+{
+ "stats": {
+  "fcf_total": 58,
+  "verdicts": {
+   "通过": 37,
+   "未通过": 8,
+   "受阻": 2,
+   "未通过(零结果,显式登记)": 1,
+   "通过(主结论稳健;流出侧n=3不显著,显式不做推断)": 1,
+   "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)": 1,
+   "部分通过(H1通过;H2/H3未获支持,附失败诊断)": 1,
+   "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)": 1,
+   "null": 6
+  },
+  "papers": 15,
+  "features": 11,
+  "scripts": 54,
+  "panels": 55,
+  "outputs": 103,
+  "G_clean": "2,219",
+  "G_total": "2.52亿",
+  "G_2010": "1.43亿",
+  "delta": "90.8%",
+  "moran": "0.2015",
+  "threshold": "60%",
+  "emergency": "716"
+ },
+ "features": [
+  {
+   "file": "CASEVIEW.html",
+   "desc": "齐齐哈尔T9案例"
+  },
+  {
+   "file": "CHECKUP.html",
+   "desc": "县级体检中心"
+  },
+  {
+   "file": "CITYCHECKUP.html",
+   "desc": "城市体检中心"
+  },
+  {
+   "file": "EMERGENCY.html",
+   "desc": "716县紧急名单"
+  },
+  {
+   "file": "GMAP.html",
+   "desc": "全国G地图"
+  },
+  {
+   "file": "HEZE_panel.html",
+   "desc": "菏泽年度面板"
+  },
+  {
+   "file": "PORTAL.html",
+   "desc": "项目门户/总入口"
+  },
+  {
+   "file": "RIA_ledger.html",
+   "desc": "RIA资源背离台账"
+  },
+  {
+   "file": "SERVICE.html",
+   "desc": "公共服务四维错配"
+  },
+  {
+   "file": "T9_sandbox.html",
+   "desc": "T9政策沙盘"
+  },
+  {
+   "file": "城乡三层报告_通俗版.html",
+   "desc": ""
+  }
+ ],
+ "papers": [
+  {
+   "file": "paper10_corridors.docx",
+   "title": "流出走廊：中国县级户籍在外人口变化的空间自相关结构与政策走廊"
+  },
+  {
+   "file": "paper11_threshold.docx",
+   "title": "收缩的临界点：中国县域劳动力60%阈值与716县紧急名单"
+  },
+  {
+   "file": "paper12_service_mismatch.docx",
+   "title": "收缩县的公共服务双重错配：教育撤得过快、医疗建得过多"
+  },
+  {
+   "file": "paper13_service_mismatch.docx",
+   "title": "扩张的假象与不足的真相"
+  },
+  {
+   "file": "paper1_netmigration.docx",
+   "title": "房价是吸引力的价格信号还是迁移的成本壁垒？"
+  },
+  {
+   "file": "paper2_hidden_shrinkers.docx",
+   "title": "被市域平均数掩盖的收缩：514 个隐藏收缩县的识别、分级与预警制度"
+  },
+  {
+   "file": "paper3_data_quality.docx",
+   "title": "官方口径的陷阱：中国城市人口数据中户籍与常住混列的系统性风险"
+  },
+  {
+   "file": "paper4_trajectories.docx",
+   "title": "收缩不是一种状态，而是三种轨迹：齐齐哈尔、菏泽、阜新、黄冈的分型研究"
+  },
+  {
+   "file": "paper5_ria_pilot.docx",
+   "title": "收缩与照护断链的双重风险：10 个隐藏收缩县妇幼资源审计试点"
+  },
+  {
+   "file": "paper6_inner_implosion.docx",
+   "title": "赢家的内城：增长型大城市内部的人口收缩与妇幼资源空转"
+  },
+  {
+   "file": "paper7_book_vs_reality.docx",
+   "title": "账面与实况之间：县级妇幼机构资源背离的四项测量"
+  },
+  {
+   "file": "paper8_mechanism_typology.docx",
+   "title": "收缩的机制分型：增长极阴影下的四种人口流失路径"
+  },
+  {
+   "file": "paper9_G_outflow.docx",
+   "title": "县级推算流出人口 G 的全国首次测量：G = I −(P − H) 在 1,700–1,991 县的应用"
+  },
+  {
+   "file": "paper9_G_outflow_v2.docx",
+   "title": "县级推算流出人口 G 的全国首次测量：G = I −(P − H) 在 1,700–2,219 县的应用"
+  },
+  {
+   "file": "paper9_submission.docx",
+   "title": "中国县级人口流出存量 G 的全国测量：一个可证伪数据登记制度下的三角估计"
+  }
+ ],
+ "fiscal": {
+  "shrink_exp": 207.2,
+  "grow_exp": 249.4,
+  "scissor_shrink": 50.2,
+  "scissor_grow": 27.9,
+  "shrink_n": 905,
+  "grow_n": 425
+ },
+ "pension_canon": {
+  "shrink": 24.3,
+  "grow": 26.0,
+  "lag": 46.6
+ },
+ "pension_xc": {
+  "收缩县": {
+   "n": 801,
+   "老年增速%": 50.01,
+   "养老床位增速%": 32.75,
+   "床位/万老年 2010": 244.45,
+   "2020": 221.44,
+   "覆盖比变化%": -9.32
+  },
+  "增长县": {
+   "n": 382,
+   "老年增速%": 60.32,
+   "养老床位增速%": 64.47,
+   "床位/万老年 2010": 236.96,
+   "2020": 224.46,
+   "覆盖比变化%": 0.78
+  },
+  "稳定县": {
+   "n": 542,
+   "老年增速%": 51.37,
+   "养老床位增速%": 46.21,
+   "覆盖比变化%": -4.97
+  }
+ }
+}
