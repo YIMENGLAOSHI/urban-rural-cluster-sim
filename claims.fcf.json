@@ -1960,5 +1960,39 @@
     "sha256": "8ccca2a50d3fad1a28a89104684ed7d506364bbc8cf589a93e07fe9719015716"
    }
   ]
+ },
+ {
+  "claim_id": "URGOV.fcf-schema-unification.2026-12",
+  "statement": "FCF声明库完成结构统一:全部声明严格通过garden-fcf v1 schema-A(此前仅26/58)。27条非合规声明经无损规整——caveats/refutation/date/notes逐字保留于claimcheck.expect,枚举原值(verdict/direction/zero_model.type)存enum_originals可逆,9条schema-B按各声明自身null_hypothesis与stop_condition重塑(主指标/阈值零编造),evidence文件名经sha256实测回填、无对应文件者保留原sha不臆造名。pre-unify备份+逐条审计日志可复核。",
+  "main_metric": {
+   "name": "fcf_count_strict_valid_over_schemaA",
+   "direction": "higher_better",
+   "threshold": "全部声明=严格过schema-A(违规数=0)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照统一前仅26/58过严格schema-A;若统一后存在任一iter_errors则为假",
+   "params": {
+    "before_valid": 26,
+    "after_valid": 58,
+    "total": 58
+   }
+  },
+  "stop_conditions": [
+   "任一条claims.fcf.json记录iter_errors非空",
+   "任一条原caveats/refutation/verdict原值不可在claimcheck.expect中找回"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "outputs/fcf_unify_audit.json",
+    "sha256": "a6165d7d49b09e5fe42459dda8094f36b12a6eb3d4e8f4f9f50ea92137e31f97"
+   },
+   {
+    "name": "claims.fcf.pre-unify.json",
+    "sha256": "b2baa33119e3d4033d86e0792f388c1f7a9da66081125eed1c7f7a3ff7c23938"
+   }
+  ]
  }
 ]
