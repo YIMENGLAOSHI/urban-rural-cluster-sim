@@ -1,0 +1,16 @@
+{
+ "v5_clean": 2294,
+ "v6_clean": 2307,
+ "base": 2779,
+ "net_new_from_mark": 19,
+ "median_rel_diff_pct": 0.0,
+ "outliers_gt5pct": 7,
+ "remaining_after_v6": 452,
+ "remaining_breakdown": {
+  "shixiaqu": 285,
+  "composite": 58,
+  "county_city": 108,
+  "bingtuan_sar": 1
+ },
+ "interpretation": "马克原始版对G净新增很小(剩余瓶颈是市辖区/I行,非县域面板所能填);但其最大价值是与数研H中位0.0%互证,双独立源夯实H地基"
+}

@@ -1994,5 +1994,39 @@
     "sha256": "b2baa33119e3d4033d86e0792f388c1f7a9da66081125eed1c7f7a3ff7c23938"
    }
   ]
+ },
+ {
+  "claim_id": "GNET.mark-hukou-validation.2026-12",
+  "statement": "双独立县域源交叉验证H:马克数据网《县域户籍2000-2020》原始sheet 与既有数研H面板在2393个共同县代码上,H2020中位相对偏差0.0%(仅7县>5%,已隔离复核),两源相互印证H地基可信。同时马克原始版净新增仅净新增19县G(v6=2307/2779=83.0%)另28县补H待I——因剩余缺口主体是市辖区/功能区/无I行,非县域面板所能填。",
+  "main_metric": {
+   "name": "median_rel_diff_mark_vs_shuyan_H2020",
+   "direction": "lower_better",
+   "threshold": "<1%(实测0.0%),>5%者隔离"
+  },
+  "zero_model": {
+   "type": "matched_literature",
+   "definition": "以第二独立来源(马克)同一指标交叉;若无系统偏移则两源一致",
+   "params": {
+    "common_codes": 2393,
+    "median_rel_diff_pct": 0.0,
+    "gt5pct_outliers": 7
+   }
+  },
+  "stop_conditions": [
+   "中位相对偏差>1%",
+   ">5%离群县>50"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "outputs/mark_recovery_summary.json",
+    "sha256": "b4bc0810caeecc27edeabc2ebf6ed08a13b5e28d52e9516ef37be5776679e079"
+   },
+   {
+    "name": "outputs/mark_vs_shuyan_outliers.csv",
+    "sha256": "c6740a39dedcb448c4fce32f23969e9ca2c309a9937c33ddcaa71a7898775787"
+   }
+  ]
  }
 ]
