@@ -2032,7 +2032,7 @@
  {
   "claim_id": "URBAN.wri7th-open-inflow-source",
   "verdict": "通过",
-  "research_phase": "data_harvest",
+  "research_phase": "Exploratory",
   "evidence": [
    {
     "name": "wri_census.xlsx",
