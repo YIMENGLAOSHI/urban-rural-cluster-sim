@@ -217,5 +217,21 @@
   "need_new_I_only": "52",
   "need_new_I_and_H": "9",
   "note": "剩余G缺口主因是H代码完整度,非I缺表"
- }
+ },
+ "H_gap_structural_finding": {
+  "remaining_noG_after_v5": 471,
+  "breakdown": {
+   "shixiaqu": 300,
+   "composite_zone": 59,
+   "county_city": 111,
+   "bingtuan_sar": 2
+  },
+  "key": "89% of H gap is 市辖区/功能区; 马克/图灵/数研/CNDeepData all derive from 县域统计年鉴 which EXCLUDES 市辖区 -> cannot fill the 300-district gap; correct source = 中国城市统计年鉴 (分市辖区户籍, public HTML) or 各市公报",
+  "zero_new_data_recovered": "G2020 clean 2212->2294 (+82) via name-zone I + code/name H fallback"
+ },
+ "recommended_next_sources": [
+  "马克数据网 2000-2020 原始版(free login, fills ~111 county/city)",
+  "《中国城市统计年鉴》分市辖区户籍(public, fills ~300 districts)",
+  "《2010分县资料》表3(county; I2010 + 自然增长率)"
+ ]
 }
