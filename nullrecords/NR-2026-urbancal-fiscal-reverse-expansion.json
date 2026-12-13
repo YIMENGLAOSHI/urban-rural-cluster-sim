@@ -1,0 +1,23 @@
+{
+ "record_id": "NR-2026-urbancal-fiscal-reverse-expansion",
+ "domain": "城乡发展模型 · 收缩县财政",
+ "hypothesis": "收缩县存在财政/医疗『逆向扩张』——人口流失但财政支出、床位、贷款绝对大增,暗示不计人口去建设。",
+ "zero_model": {
+  "definition": "对照组=人口增长>5%县同期财政支出/贷款中位增速; 收缩县超额才算扩张",
+  "statistic": "收缩vs增长县支出增速中位差 + bootstrap p",
+  "threshold": "收缩县支出增速中位 > 增长县 才支持逆向扩张"
+ },
+ "judgment": {
+  "verdict": "未通过",
+  "prereg_commit": "urban-rural-cluster-sim claims.fcf.json:FISCAL.reverse-expansion-REFUTED.2026-12",
+  "rule": "收缩县支出+207%<增长县+249%(bootstrap p=0.50):绝对+233%是名义通胀+普遍增长的伪影,收缩县并未超额扩张;真信号是收入塌方快于支出刚性(剪刀差50.2pp vs 27.9pp)。"
+ },
+ "data_files": [
+  {
+   "name": "fiscal_control.json",
+   "sha256": "503802af34a8a2281f569aed3d950611da72b14c155eedeebacc747b737089cd",
+   "note": "数研县域财政字段+普查人口分组"
+  }
+ ],
+ "registered_at": "2026-12-13"
+}

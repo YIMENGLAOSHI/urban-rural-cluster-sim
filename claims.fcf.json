@@ -1413,5 +1413,72 @@
   "verdict": "通过",
   "date": "2026-12-13",
   "notes": "这是项目方法论领域无关性的实证证明,非仅文档声称"
+ },
+ {
+  "claim_id": "FISCAL.self-sufficiency-decline.2026-12",
+  "statement": "收缩县(普查人口流失>5%)的财政自给能力恶化显著快于增长县:支出增速-收入增速剪刀差 50.2pp,为增长县(27.9pp)的1.8倍;财政自给率(一般预算收入/支出)中位 21.3%→18.5%。根因是税基随人口塌方而支出具刚性,非主动扩张。",
+  "main_metric": {
+   "name": "exp_minus_rev_growth_gap_pp",
+   "direction": "higher_better",
+   "threshold": "收缩县剪刀差 > 增长县剪刀差 且差值>15pp"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照=人口增长>5%县的同期支出-收入增速剪刀差(27.9pp)",
+   "params": {
+    "shrink_gap_pp": 50.2,
+    "grow_gap_pp": 27.9,
+    "shrink_n": 905,
+    "grow_n": 425
+   }
+  },
+  "stop_conditions": [
+   "收缩县数<100",
+   "收缩县剪刀差≤增长县(无恶化加速)",
+   "财政字段缺失率>50%"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "fiscal_control.json",
+    "sha256": "503802af34a8a2281f569aed3d950611da72b14c155eedeebacc747b737089cd"
+   },
+   {
+    "name": "fiscal_mismatch_summary.json",
+    "sha256": "a1d26af04b6257a225202d414f8e40a74455c45962551034c78360e6e0328098"
+   }
+  ]
+ },
+ {
+  "claim_id": "FISCAL.reverse-expansion-REFUTED.2026-12",
+  "statement": "『收缩县财政/医疗逆向扩张(人走但机构支出/床位/贷款仍猛增)』假设在引入对照组后不成立:收缩县财政支出绝对+233%纯属2010→2020名义通胀与普遍增长;与增长县对照,收缩县支出增速(+207%)实际低于增长县(+249%),bootstrap p=0.50,无显著超额扩张。原绝对值判断为统计伪影。",
+  "main_metric": {
+   "name": "exp_growth_shrink_vs_grow_median_diff_pp",
+   "direction": "lower_better",
+   "threshold": "若收缩县支出增速中位 ≤ 增长县, 则逆向扩张被否定"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "对照=增长县同期支出增速中位249.4%; bootstrap 2000次",
+   "params": {
+    "shrink_exp_pct": 207.2,
+    "grow_exp_pct": 249.4,
+    "diff_pp": -42.3,
+    "p_boot": 0.4983
+   }
+  },
+  "stop_conditions": [
+   "对照组样本<100",
+   "bootstrap未实现"
+  ],
+  "research_phase": "Confirmatory",
+  "verdict": "未通过",
+  "evidence": [
+   {
+    "name": "fiscal_control.json",
+    "sha256": "503802af34a8a2281f569aed3d950611da72b14c155eedeebacc747b737089cd"
+   }
+  ]
  }
 ]

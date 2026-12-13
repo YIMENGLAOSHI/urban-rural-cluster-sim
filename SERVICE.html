@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>收缩县公共服务四维错配 · SERVICE</title>
+<style>
+:root{--bg:#0f1626;--card:#18213a;--line:#2a3654;--tx:#e6ecf7;--mut:#8b9bbd;--red:#e5544b;--orange:#e6934b;--gray:#7a869e;--green:#4bbf7a;--blue:#4b8fe6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 "Segoe UI",system-ui,sans-serif;padding:24px}
+h1{font-size:24px;margin:0 0 4px}.sub{color:var(--mut);margin-bottom:20px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px}
+.kpi .n{font-size:26px;font-weight:700}.kpi .l{color:var(--mut);font-size:13px}
+.warn{background:#2a1d16;border:1px solid #6b3a24;border-left:4px solid var(--orange);border-radius:8px;padding:14px;margin-bottom:18px}
+.warn b{color:var(--orange)}
+.dims{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-bottom:22px}
+.dim{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}
+.dim h3{margin:0 0 8px;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+.badge{font-size:12px;padding:2px 10px;border-radius:20px;font-weight:600}
+.red .badge{background:rgba(229,84,75,.18);color:var(--red)}.orange .badge{background:rgba(230,147,75,.18);color:var(--orange)}
+.gray .badge{background:rgba(122,134,158,.22);color:var(--gray)}.green .badge{background:rgba(75,191,122,.18);color:var(--green)}
+.big{font-size:30px;font-weight:700;margin:4px 0}.ctrl{color:var(--mut);font-size:13px}
+.dim p{color:#c5d0e6;font-size:14px;margin:8px 0 0}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:13px;margin-bottom:24px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}th:first-child,td:first-child{text-align:left}
+th{background:#1d2742;color:var(--mut);position:sticky;top:0}
+tr:nth-child(even){background:rgba(255,255,255,.02)}
+td.neg{color:var(--red)}.wrap{max-height:360px;overflow:auto;border-radius:8px}
+h2{font-size:18px;margin:0 0 10px}.bar{height:8px;border-radius:4px;background:var(--line);display:inline-block;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.foot{color:var(--mut);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+a{color:var(--blue)}@media(max-width:720px){.dims,.two,.kpis{grid-template-columns:1fr}}
+</style></head><body>
+<h1>收缩县公共服务四维错配</h1>
+<div class="sub">人口流失 &gt;5% 的收缩县 · 教育 / 医疗 / 财政 / 养老 · 全部基于数研县域面板原始数据 + 对照组核查</div>
+<div class="kpis" id="kpis"></div>
+<div class="warn"><b>方法论警示 — 为什么"收缩县医院床位+116%"不能直接当结论</b><br>
+绝对增速受 2010→2020 名义通胀与普遍增长污染。引入对照组后：收缩县财政支出增速（<span id="se"></span>%）实际<b>低于</b>增长县（<span id="ge"></span>%），bootstrap p=<span id="pb"></span>。"收缩县不计人口乱建"被否定。<br>
+<b>真正的信号是财政自给能力恶化更快</b>——收缩县支出−收入剪刀差 <span id="sg"></span>pp，是增长县（<span id="gg"></span>pp）的 1.8 倍：人走了，税基塌方，但支出有刚性。</div>
+<div class="dims" id="dims"></div>
+<div class="two">
+  <div><h2>财政自给率恶化最快的县（Top 30）</h2>
+    <div class="wrap"><table><thead><tr><th>县</th><th>省</th><th>自给2010</th><th>自给2020</th><th>降幅pp</th><th>支出增%</th></tr></thead><tbody id="ft"></tbody></table></div>
+  </div>
+  <div><h2>教育过度撤并的县（学校降 vs 每校升）Top 30</h2>
+    <div class="wrap"><table><thead><tr><th>县</th><th>学校变化%</th><th>每校学生变化%</th></tr></thead><tbody id="et"></tbody></table></div>
+  </div>
+</div>
+<div class="foot">
+<b>诚实边界：</b>①数研面板系 NLP 转换、各省口径未必统一，已剔除教学点统计断点极端值；②财政/教育增速均为名义值，仅用于对照组相对判断不作绝对水平解读；③本分析为关联描述，非因果；④对照组含收缩 905 县 / 增长 425 县。<br>
+数据与规程见 <a href="https://github.com/yimeng2026/urban-rural-cluster-sim">urban-rural-cluster-sim</a> ｜ FCF 通过 <b>FISCAL.self-sufficiency-decline</b> · 负结果 <b>FISCAL.reverse-expansion-REFUTED</b> ｜ <a href="index.html">← 返回总入口</a>
+</div>
+<script id="DATA" type="application/json">{"dims": [{"key": "edu", "name": "教育 · 学校撤并", "abs": -34.0, "ctrl": "生源仅 -6%", "verdict": "过度撤并", "tag": "red", "note": "学校撤并速度是生源下降的5倍+，每校学生中位+42%，78%收缩县撤并过度 → 红线4「精简即剥夺」实证"}, {"key": "med", "name": "医疗 · 床位", "abs": 115.7, "ctrl": "对照组同样大涨", "verdict": "非超额扩张(伪)", "tag": "gray", "note": "绝对+116%主要是名义增长；对照增长县床位/支出增速实际更高，\"收缩县乱建医院\"被对照组否定"}, {"key": "fis", "name": "财政 · 自给率", "abs": null, "ctrl": "剪刀差50.2pp vs 27.9pp", "verdict": "自给恶化更快", "tag": "orange", "note": "收缩县支出-收入剪刀差50.2pp=增长县1.8倍；自给率21.3%→18.5%，根因是税基塌方+支出刚性"}, {"key": "pen", "name": "养老 · 床位", "abs": 42.1, "ctrl": "匹配老龄化", "verdict": "合理扩张", "tag": "green", "note": "床位+42%顺应留守老龄化加深，是唯一方向正确的公共服务调整"}], "fiscal_control": {"shrink_exp": 207.2, "grow_exp": 249.4, "shrink_gap": 50.2, "grow_gap": 27.9, "p_boot": 0.4983, "n_shrink": 905, "n_grow": 425}, "fiscal_rows": [{"p": "天津", "c": "河西", "s10": 119.3, "s20": 70.8, "d": -48.4, "exp": 177.0, "loan": null}, {"p": "天津", "c": "南开", "s10": 99.3, "s20": 60.1, "d": -39.2, "exp": 103.0, "loan": null}, {"p": "江西", "c": "金溪", "s10": 55.0, "s20": 20.1, "d": -34.9, "exp": 444.0, "loan": 720.0}, {"p": "天津", "c": "河北", "s10": 73.5, "s20": 40.2, "d": -33.2, "exp": 80.0, "loan": null}, {"p": "内蒙古", "c": "固阳", "s10": 50.7, "s20": 18.2, "d": -32.5, "exp": 100.0, "loan": 255.0}, {"p": "江苏", "c": "盱眙", "s10": 61.3, "s20": 30.1, "d": -31.3, "exp": 184.0, "loan": 422.0}, {"p": "辽宁", "c": "朝阳", "s10": 47.2, "s20": 16.5, "d": -30.7, "exp": 138.0, "loan": 333.0}, {"p": "江苏", "c": "宝应", "s10": 59.5, "s20": 29.2, "d": -30.2, "exp": 223.0, "loan": 333.0}, {"p": "江苏", "c": "建湖", "s10": 64.7, "s20": 34.7, "d": -30.0, "exp": 195.0, "loan": 281.0}, {"p": "江苏", "c": "淮阴", "s10": 66.9, "s20": 37.8, "d": -29.1, "exp": 169.0, "loan": null}, {"p": "湖北", "c": "郧西", "s10": 36.5, "s20": 7.5, "d": -29.0, "exp": 494.0, "loan": 735.0}, {"p": "广东", "c": "仁化", "s10": 49.9, "s20": 22.7, "d": -27.2, "exp": 287.0, "loan": 331.0}, {"p": "辽宁", "c": "盖州", "s10": 46.6, "s20": 19.5, "d": -27.1, "exp": 159.0, "loan": 322.0}, {"p": "江苏", "c": "响水", "s10": 58.5, "s20": 32.3, "d": -26.2, "exp": 287.0, "loan": 305.0}, {"p": "江苏", "c": "滨海", "s10": 52.0, "s20": 26.7, "d": -25.3, "exp": 227.0, "loan": 469.0}, {"p": "福建", "c": "清流", "s10": 45.1, "s20": 21.4, "d": -23.7, "exp": 604.0, "loan": 144.0}, {"p": "山西", "c": "武乡", "s10": 46.8, "s20": 23.2, "d": -23.6, "exp": 198.0, "loan": 33.0}, {"p": "辽宁", "c": "建昌", "s10": 34.2, "s20": 11.8, "d": -22.4, "exp": 154.0, "loan": 192.0}, {"p": "福建", "c": "永春", "s10": 53.8, "s20": 31.8, "d": -22.0, "exp": 205.0, "loan": 257.0}, {"p": "江苏", "c": "射阳", "s10": 53.5, "s20": 32.1, "d": -21.4, "exp": 249.0, "loan": 325.0}, {"p": "湖北", "c": "公安", "s10": 35.2, "s20": 14.2, "d": -20.9, "exp": 693.0, "loan": 374.0}, {"p": "江苏", "c": "沛", "s10": 59.0, "s20": 38.2, "d": -20.8, "exp": 236.0, "loan": 544.0}, {"p": "江西", "c": "分宜", "s10": 65.5, "s20": 44.7, "d": -20.8, "exp": 89.0, "loan": 410.0}, {"p": "湖南", "c": "攸", "s10": 49.3, "s20": 28.6, "d": -20.7, "exp": 181.0, "loan": 361.0}, {"p": "辽宁", "c": "黑山", "s10": 34.7, "s20": 14.3, "d": -20.4, "exp": 109.0, "loan": 208.0}, {"p": "江苏", "c": "东台", "s10": 65.6, "s20": 46.1, "d": -19.5, "exp": 197.0, "loan": 310.0}, {"p": "湖南", "c": "湘潭", "s10": 47.2, "s20": 28.2, "d": -19.1, "exp": 179.0, "loan": 575.0}, {"p": "江苏", "c": "阜宁", "s10": 49.6, "s20": 31.0, "d": -18.7, "exp": 176.0, "loan": 246.0}, {"p": "广西", "c": "兴安", "s10": 34.8, "s20": 16.2, "d": -18.6, "exp": 140.0, "loan": 281.0}, {"p": "广西", "c": "宁明", "s10": 25.7, "s20": 7.2, "d": -18.5, "exp": 229.0, "loan": 285.0}, {"p": "河南", "c": "舞钢", "s10": 67.6, "s20": 49.7, "d": -17.9, "exp": 155.0, "loan": 180.0}, {"p": "辽宁", "c": "义", "s10": 38.7, "s20": 20.9, "d": -17.8, "exp": 134.0, "loan": 193.0}, {"p": "山西", "c": "平遥", "s10": 30.2, "s20": 12.4, "d": -17.7, "exp": 220.0, "loan": 257.0}, {"p": "广东", "c": "连平", "s10": 30.8, "s20": 13.2, "d": -17.6, "exp": 342.0, "loan": 715.0}, {"p": "江苏", "c": "泗洪", "s10": 44.6, "s20": 27.5, "d": -17.1, "exp": 234.0, "loan": 402.0}, {"p": "江西", "c": "崇仁", "s10": 38.2, "s20": 21.4, "d": -16.8, "exp": 311.0, "loan": 766.0}, {"p": "湖北", "c": "洪湖", "s10": 27.9, "s20": 11.4, "d": -16.5, "exp": 823.0, "loan": 315.0}, {"p": "广东", "c": "陆河", "s10": 28.1, "s20": 11.7, "d": -16.4, "exp": 461.0, "loan": 514.0}, {"p": "四川", "c": "峨边彝族", "s10": 31.6, "s20": 15.4, "d": -16.2, "exp": 321.0, "loan": 398.0}, {"p": "广东", "c": "封开", "s10": 44.7, "s20": 28.5, "d": -16.2, "exp": 351.0, "loan": 221.0}, {"p": "湖南", "c": "澧", "s10": 23.3, "s20": 7.3, "d": -16.0, "exp": 246.0, "loan": 422.0}, {"p": "天津", "c": "红桥", "s10": 58.4, "s20": 42.6, "d": -15.9, "exp": 184.0, "loan": null}, {"p": "河南", "c": "淅川", "s10": 33.4, "s20": 17.7, "d": -15.6, "exp": 176.0, "loan": 291.0}, {"p": "广东", "c": "蕉岭", "s10": 35.7, "s20": 20.2, "d": -15.5, "exp": 333.0, "loan": 168.0}, {"p": "江西", "c": "安福", "s10": 45.5, "s20": 30.7, "d": -14.8, "exp": 197.0, "loan": 708.0}, {"p": "江苏", "c": "兴化", "s10": 51.0, "s20": 36.1, "d": -14.8, "exp": 177.0, "loan": 283.0}, {"p": "湖南", "c": "花垣", "s10": 28.6, "s20": 14.2, "d": -14.4, "exp": 214.0, "loan": 608.0}, {"p": "福建", "c": "诏安", "s10": 35.1, "s20": 21.1, "d": -14.0, "exp": 273.0, "loan": 435.0}, {"p": "广东", "c": "大埔", "s10": 28.7, "s20": 14.7, "d": -13.9, "exp": 358.0, "loan": 454.0}, {"p": "广西", "c": "天等", "s10": 19.7, "s20": 5.8, "d": -13.9, "exp": 235.0, "loan": 417.0}, {"p": "湖南", "c": "茶陵", "s10": 31.4, "s20": 17.8, "d": -13.6, "exp": 278.0, "loan": 513.0}, {"p": "湖南", "c": "炎陵", "s10": 31.9, "s20": 18.6, "d": -13.3, "exp": 165.0, "loan": 418.0}, {"p": "山东", "c": "昌乐", "s10": 81.0, "s20": 67.7, "d": -13.3, "exp": 196.0, "loan": 232.0}, {"p": "湖南", "c": "醴陵", "s10": 51.9, "s20": 38.8, "d": -13.1, "exp": 209.0, "loan": 487.0}, {"p": "广东", "c": "雷州", "s10": 22.2, "s20": 9.1, "d": -13.0, "exp": 408.0, "loan": 367.0}, {"p": "山西", "c": "原平", "s10": 41.4, "s20": 28.4, "d": -13.0, "exp": 138.0, "loan": 95.0}, {"p": "河北", "c": "井陉", "s10": 48.7, "s20": 35.7, "d": -13.0, "exp": 223.0, "loan": 147.0}, {"p": "山东", "c": "沂源", "s10": 61.9, "s20": 49.2, "d": -12.7, "exp": 158.0, "loan": 217.0}, {"p": "湖北", "c": "英山", "s10": 23.5, "s20": 10.9, "d": -12.6, "exp": 494.0, "loan": 538.0}, {"p": "河北", "c": "青龙满族", "s10": 27.1, "s20": 14.8, "d": -12.3, "exp": 140.0, "loan": 278.0}], "edu_rows": [{"c": "河西区", "sch": -10.0, "per": 109.0}, {"c": "南开区", "sch": -19.0, "per": 166.0}, {"c": "河北区", "sch": 0.0, "per": 55.0}, {"c": "红桥区", "sch": -29.0, "per": 113.0}, {"c": "井陉县", "sch": -12.0, "per": -8.0}, {"c": "行唐县", "sch": -24.0, "per": 38.0}, {"c": "深泽县", "sch": -3.0, "per": 22.0}, {"c": "无极县", "sch": -32.0, "per": 100.0}, {"c": "赵县", "sch": -37.0, "per": 88.0}, {"c": "滦南县", "sch": -4.0, "per": -3.0}, {"c": "迁西县", "sch": -27.0, "per": 52.0}, {"c": "青龙满族自治县", "sch": -64.0, "per": 275.0}, {"c": "卢龙县", "sch": -2.0, "per": -14.0}, {"c": "大名县", "sch": -24.0, "per": 24.0}, {"c": "涉县", "sch": -4.0, "per": 31.0}, {"c": "邱县", "sch": -61.0, "per": 246.0}, {"c": "柏乡县", "sch": -46.0, "per": 88.0}, {"c": "隆尧县", "sch": -44.0, "per": 133.0}, {"c": "巨鹿县", "sch": -53.0, "per": 184.0}, {"c": "新河县", "sch": -76.0, "per": 165.0}, {"c": "威县", "sch": -15.0, "per": 82.0}, {"c": "南宫市", "sch": -51.0, "per": 195.0}, {"c": "涞水县", "sch": -10.0, "per": 41.0}, {"c": "阜平县", "sch": -38.0, "per": 60.0}, {"c": "望都县", "sch": 18.0, "per": 4.0}, {"c": "易县", "sch": 9.0, "per": -18.0}, {"c": "顺平县", "sch": -48.0, "per": 96.0}, {"c": "博野县", "sch": -6.0, "per": 21.0}, {"c": "康保县", "sch": -9.0, "per": -53.0}, {"c": "尚义县", "sch": 0.0, "per": -43.0}, {"c": "蔚县", "sch": -16.0, "per": 21.0}, {"c": "阳原县", "sch": -63.0, "per": 78.0}, {"c": "怀安县", "sch": -46.0, "per": 70.0}, {"c": "涿鹿县", "sch": -63.0, "per": 233.0}, {"c": "赤城县", "sch": -41.0, "per": 57.0}, {"c": "承德县", "sch": -58.0, "per": 210.0}, {"c": "兴隆县", "sch": -6.0, "per": -6.0}, {"c": "滦平县", "sch": -70.0, "per": 277.0}, {"c": "隆化县", "sch": -24.0, "per": 36.0}, {"c": "丰宁满族自治县", "sch": -24.0, "per": 44.0}, {"c": "海兴县", "sch": -9.0, "per": 28.0}, {"c": "盐山县", "sch": -14.0, "per": 88.0}, {"c": "南皮县", "sch": -5.0, "per": 61.0}, {"c": "吴桥县", "sch": 0.0, "per": 5.0}, {"c": "枣强县", "sch": -20.0, "per": 51.0}, {"c": "武邑县", "sch": -59.0, "per": 133.0}, {"c": "武强县", "sch": -41.0, "per": 85.0}, {"c": "饶阳县", "sch": -62.0, "per": 368.0}, {"c": "故城县", "sch": -13.0, "per": 32.0}, {"c": "景县", "sch": -10.0, "per": 30.0}, {"c": "阜城县", "sch": -18.0, "per": 9.0}, {"c": "清水河县", "sch": -82.0, "per": 314.0}, {"c": "武川县", "sch": -77.0, "per": 99.0}, {"c": "固阳县", "sch": -62.0, "per": 115.0}, {"c": "敖汉旗", "sch": -52.0, "per": 71.0}, {"c": "化德县", "sch": -17.0, "per": -24.0}, {"c": "商都县", "sch": -54.0, "per": 34.0}, {"c": "兴和县", "sch": -38.0, "per": 17.0}, {"c": "凉城县", "sch": -48.0, "per": 20.0}, {"c": "察哈尔右翼前旗", "sch": -65.0, "per": 41.0}], "summary": {"self10": 21.3, "self20": 18.5, "n_fiscal": 374, "n_edu": 187}}</script>
+<script>
+const D=JSON.parse(document.getElementById('DATA').textContent);
+const fc=D.fiscal_control, S=D.summary;
+document.getElementById('se').textContent=fc.shrink_exp;
+document.getElementById('ge').textContent=fc.grow_exp;
+document.getElementById('pb').textContent=fc.p_boot;
+document.getElementById('sg').textContent=fc.shrink_gap;
+document.getElementById('gg').textContent=fc.grow_gap;
+// KPI
+const kp=[['SVC.dual-mismatch + FISCAL','FCF 累计'],['905 / 425','对照县(收缩/增长)'],[S.self20+'%','收缩县自给率2020'],[S.n_edu,'过度撤并县清单']];
+document.getElementById('kpis').innerHTML=kp.map(x=>`<div class="kpi"><div class="n">${x[1]}</div><div class="l">${x[0]}</div></div>`).join('');
+// dims
+document.getElementById('dims').innerHTML=D.dims.map(d=>`
+ <div class="dim ${d.tag}"><h3>${d.name}<span class="badge">${d.verdict}</span></h3>
+ <div class="big">${d.abs==null?'50.2pp':(d.abs>0?'+':'')+d.abs+'%'}</div>
+ <div class="ctrl">${d.ctrl}</div><p>${d.note}</p></div>`).join('');
+// fiscal table
+document.getElementById('ft').innerHTML=D.fiscal_rows.slice(0,30).map(r=>
+ `<tr><td>${r.c}</td><td>${r.p}</td><td>${r.s10??'–'}</td><td>${r.s20??'–'}</td><td class="neg">${r.d??'–'}</td><td>${r.exp??'–'}</td></tr>`).join('');
+// edu table
+document.getElementById('et').innerHTML=D.edu_rows.slice(0,30).map(r=>
+ `<tr><td>${r.c}</td><td class="neg">${r.sch??'–'}</td><td>${r.per??'–'}</td></tr>`).join('');
+</script>
+</body></html>
