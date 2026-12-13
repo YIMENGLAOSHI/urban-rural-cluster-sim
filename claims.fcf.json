@@ -2031,7 +2031,6 @@
  },
  {
   "claim_id": "URBAN.wri7th-open-inflow-source",
-  "claim": "世界资源研究所(WRI)公开S3发布的七普分县数据(data_county,age_47/48/49=户口登记地在外三分类)是合法可引用的县级迁入源，覆盖3115单元含市辖区；与本项目既有迁入互证(东城23.17万/西城70.94万一分不差)，并净补217县G。",
   "verdict": "通过",
   "research_phase": "data_harvest",
   "evidence": [
@@ -2068,6 +2067,7 @@
     "P_total_wan": 136737
    }
   },
-  "date_added": "2026-12-13"
+  "statement": "世界资源研究所(WRI)公开S3发布的七普分县数据(data_county,age_47/48/49=户口登记地在外三分类)是合法可引用的县级迁入源，覆盖3115单元含市辖区；与本项目既有迁入互证(东城23.17万/西城70.94万一分不差)，并净补217县G。",
+  "main_metric": "G2020 net-new counties via WRI inflow"
  }
 ]
