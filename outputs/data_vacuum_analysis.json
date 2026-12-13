@@ -1,0 +1,15 @@
+{
+ "vacuum_cities_n_distinct_cities": 60,
+ "overlap_14_resource_cities": [
+  "鹤岗",
+  "双鸭山",
+  "七台河",
+  "伊春"
+ ],
+ "heilongjiang_missing": 48,
+ "counties_in_vacuum_cities": 478,
+ "vacuum_median_decline_pct": -2.8,
+ "nonvacuum_median_decline_pct": -1.36,
+ "vacuum_share_decline_gt15pct": 23.1,
+ "nonvacuum_share_decline_gt15pct": 13.9
+}
