@@ -302,5 +302,23 @@
   "user_action_needed": "在geodata.cn(dataguid=1666042922634)提交数据订单并通过审核,下载52KB excel放桌面告知路径",
   "ingest_ready": "scripts/geodata_census_ingest.py 已预写自动列识别解析器",
   "received_doc_sha": "见 outputs/geodata_doc_meta.json"
+ },
+ "methodology_validation_qi2017": {
+  "found": "2026-12-13",
+  "citation": "戚伟,赵美风,刘盛和. 1982-2010年中国县市尺度流动人口核算及地域类型演化. 地理学报,2017,72(12):2131-2146. doi:10.11821/dlxb201712002",
+  "key_formula": "L_i=P_i-I_i=H_i-O_i; 净流动 NP_i=I_i-O_i=P_i-H_i",
+  "significance": "本项目核心式 G=I-(P-H) 即该文的流出人口 O=I-(P-H)，同一恒等式——本方法=学界标准算法，可写入论文方法节作引用。",
+  "also": "该文2010口径：分县资料按本县/本省其他/省外列，需结合“其中市辖区内人户分离”剔除设区城市内部流动——正是我们功能区复合行的成因。",
+  "access": "地理学报开放全文 geog.com.cn（正文可见，非付费墙）"
+ },
+ "H_district_gap_final_verdict": {
+  "verdict": "市辖区2020户籍H无可直接下载来源;仅可走邮件/订单(正当但需人工触达)",
+  "leads": {
+   "casearth_liu_qi": "刘盛和;戚伟 2000/2010分县含户籍+迁移+城镇化,64.7MB shp, DOI 10.12237/casearth.5c19a5670600cf2a3c557af9; liush@igsnrr.ac.cn/qiwei@igsnrr.ac.cn (仅2000/2010)",
+   "pku_zhuyujia": "北大未来城市研究中心 主体功能区人口数据集 2844县含968市辖区 三期常住(按2020区划对齐); zhuyujia@pku.edu.cn",
+   "cpdrc": "中国人口与发展研究中心(国家卫健委) 中国分县主要人口数据集#55+人口迁移数据集#52; info@cpdrc.org.cn",
+   "mark_endpop": "马克 县域年末总人口2000-2020 登录免费下载(不含区)"
+  },
+  "declined": "CSDN/知乎/经管之家/nianjiandata 七普8表excel为积分/付费/网盘墙,按溯源纪律不绕过"
  }
 }
