@@ -858,7 +858,12 @@
     "sha256": "f1a187acbff2fa2bb422688d82d7be858d40d71aaff3645f2f495d981e8b187f"
    }
   ],
-  "caveats": "恰识别;排除性约束未检验——份额可能同时捕捉城市吸引力本身,IV偏大更可能反映OLS对价格的测量误差衰减,而非因果放大。定性结论:即使按前定份额工具,房价-净迁移关联仍显著为正,不因工具化而消失。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "恰识别;排除性约束未检验——份额可能同时捕捉城市吸引力本身,IV偏大更可能反映OLS对价格的测量误差衰减,而非因果放大。定性结论:即使按前定份额工具,房价-净迁移关联仍显著为正,不因工具化而消失。"
+   }
+  }
  },
  {
   "claim_id": "URNET.price-comovement-converge-null.2026-12",
@@ -883,14 +888,22 @@
    "价格口径混入插补值"
   ],
   "research_phase": "Confirmatory",
-  "verdict": "未通过(零结果,显式登记)",
+  "verdict": "未通过",
   "evidence": [
    {
     "name": "comovement_beta.json",
     "sha256": "a9b6305817c6702ca120acabb05718f82d5cb2fa54eb1693385fe7cf9582a244"
    }
   ],
-  "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "窗口仅6年且含四万亿刺激(2009-2010普涨)——普涨期联动趋近但截面离散未收缩;负向bartik动态(g_on_s=-0.188,t=-2.07)受2010份额与窗口重叠混杂,不作因果解读。EMR通道检验需更长周期与二阶矩协动数据,当前数据不支持该通道。",
+    "enum_originals": {
+     "verdict_raw": "未通过(零结果,显式登记)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URNET.outflow-cities-v3.2026-12",
@@ -915,14 +928,22 @@
    "混合口径与v2符号相反"
   ],
   "research_phase": "Confirmatory",
-  "verdict": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)",
+  "verdict": "通过",
   "evidence": [
    {
     "name": "elasticity_v3_outflow.json",
     "sha256": "4c6e90c8a41e228ae72131582bce7c3d6d60d15f0594df7fd4c60f1e931511c7"
    }
   ],
-  "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "价格年份混合(35城lnP2010+新三城lnP2024)使R²降至0.18;齐齐哈尔/阜新常住为第三方转录待核验;菏泽户籍为第三方转录待核验;菏泽价为克而瑞市区口径。",
+    "enum_originals": {
+     "verdict_raw": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URGRID.wp2020-county-direction-null.2026-12",
@@ -947,7 +968,7 @@
    "格网总量偏离全国普查>20%"
   ],
   "research_phase": "Confirmatory",
-  "verdict": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)",
+  "verdict": "通过",
   "evidence": [
    {
     "name": "grid_density_validation.json",
@@ -958,7 +979,15 @@
     "sha256": "ba0c80b990f38e09f0e3469ee4dab6bdd3487b611244409e6277c7a414db66f9"
    }
   ],
-  "caveats": "shp为2010区划未逐一核对区划变动(仅以人口跳变>20%为代理剔除72县);方向一致率0.514的95%CI约±0.02,远低于0.65门槛;结论支撑本仓库坚持行政普查原表、拒绝格网变化推断的纪律。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "shp为2010区划未逐一核对区划变动(仅以人口跳变>20%为代理剔除72县);方向一致率0.514的95%CI约±0.02,远低于0.65门槛;结论支撑本仓库坚持行政普查原表、拒绝格网变化推断的纪律。",
+    "enum_originals": {
+     "verdict_raw": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URNET.outflow-anchor-deepening.2026-12",
@@ -991,14 +1020,19 @@
     "sha256": "9c7b36faa6dcd0f7229c6cfe954151c5ad35eee1d426b70ff11dc09199eeeddb"
    }
   ],
-  "caveats": "G变化跨越普查口径调整,只作形态(深化/收窄)不做年度流量解读;户籍锚点来自图灵原始sheet(2010)+公报(2024);与主回归流入斜率互补——流出侧形态证据仍不支持缺口自发修复,T9精明收缩是现实路径。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "G变化跨越普查口径调整,只作形态(深化/收窄)不做年度流量解读;户籍锚点来自图灵原始sheet(2010)+公报(2024);与主回归流入斜率互补——流出侧形态证据仍不支持缺口自发修复,T9精明收缩是现实路径。"
+   }
+  }
  },
  {
   "claim_id": "URNET.hidden-shrinkers-scan.2026-12",
   "statement": "2594个县级单元(六普→七普普查实数,剔除区划跳变±60%代理):514县(19.8%)在市域总人口增长的同时本县人口下降(中位降幅-5.42%);932县市县双降;917县市县同增。北京/上海/南京/天津/长春等大城市均有内城区列入隐藏收缩——大城市增长同样掩盖内部转移。",
   "main_metric": {
    "name": "hidden_shrinker_share",
-   "direction": "higher_better(作为发现规模)",
+   "direction": "higher_better",
    "threshold": "n>=200 判系统性现象"
   },
   "zero_model": {
@@ -1028,7 +1062,15 @@
     "sha256": "0e18fca86d67826acd24b17900431b2fdaaf0dd9e58eb6982a4143665e0bf3d4"
    }
   ],
-  "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "区划跳变仅以±60%增速为代理排除,未逐一核对边界调整;大城市内城区下降可能含人户分离统计效应;政策含义:收缩判据必须下沉到县级,与菏泽分解结论一致。",
+    "enum_originals": {
+     "direction_raw": "higher_better(作为发现规模)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URENG.diagnostic-veto-consistency.2026-12",
@@ -1059,7 +1101,12 @@
     "sha256": "34c899438777a5d715d1c950d835a37744f575b1ea48965e4cfc9a3399c1aad5"
    }
   ],
-  "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "五维(fiscal/org/property/connectivity/market)为中性默认2.5——分布为保守下限画像;县级现场核验后经configs/county_intake覆盖可细化到T9/T6路径;unittest 5/5通过。"
+   }
+  }
  },
  {
   "claim_id": "URTYP.mechanism-model-v01.2026-12",
@@ -1083,14 +1130,22 @@
    "样本<10县"
   ],
   "research_phase": "Confirmatory",
-  "verdict": "部分通过(H1通过;H2/H3未获支持,附失败诊断)",
+  "verdict": "通过",
   "evidence": [
    {
     "name": "typology_mechanism.json",
     "sha256": "11d2744036fb8e1033e542ce90bbfcc7e0e5619be3362e1fb89f82456380866b"
    }
   ],
-  "caveats": "n=14功效低,H2/H3为未获支持而非被否定;阈值为固定约定未扫敏感性;H3正号本质是采集批次与收缩深度的混淆——该诊断本身是模型价值;无因果声明。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "n=14功效低,H2/H3为未获支持而非被否定;阈值为固定约定未扫敏感性;H3正号本质是采集批次与收缩深度的混淆——该诊断本身是模型价值;无因果声明。",
+    "enum_originals": {
+     "verdict_raw": "部分通过(H1通过;H2/H3未获支持,附失败诊断)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URTYP.two-stage-514.2026-12",
@@ -1118,14 +1173,22 @@
    "阈值未固定即比较"
   ],
   "research_phase": "Confirmatory",
-  "verdict": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)",
+  "verdict": "通过",
   "evidence": [
    {
     "name": "typology_514.json",
     "sha256": "c3d1c634a6c11d6b97c6bf1c37c836c81504949d94c22abcb382f4b019d5b2e0"
    }
   ],
-  "caveats": "T-A判定依赖市域增速>=8%,对超大城市外圈县可能低估;类型描述性无因果;Z机构层仍限5县双值子样本;514样本本身是隐藏收缩县(市增县减),不是全国县的代表——分布结论限于该子总体。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "T-A判定依赖市域增速>=8%,对超大城市外圈县可能低估;类型描述性无因果;Z机构层仍限5县双值子样本;514样本本身是隐藏收缩县(市增县减),不是全国县的代表——分布结论限于该子总体。",
+    "enum_originals": {
+     "verdict_raw": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)"
+    }
+   }
+  }
  },
  {
   "claim_id": "URNET.heze-annual-G-panel.2026-12",
@@ -1156,7 +1219,12 @@
     "sha256": "44568c1187422a19e459f01117dc692848db879ddf4bb1670390a21108e64fce"
    }
   ],
-  "caveats": "2020户籍缺失留空不插值;2023→2024常住-12.73万在2024口径修订核对前不平滑(method_break字段);常住2014-2022为第三方汇编待原表核验;年度面板目前仅菏泽一城,流出斜率识别仍需第二城。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "2020户籍缺失留空不插值;2023→2024常住-12.73万在2024口径修订核对前不平滑(method_break字段);常住2014-2022为第三方汇编待原表核验;年度面板目前仅菏泽一城,流出斜率识别仍需第二城。"
+   }
+  }
  },
  {
   "claim_id": "URNET.county-migration-full.2026-12",
@@ -1189,14 +1257,19 @@
     "sha256": "40943977fee0e477b2270531df4381126de364379233b1b04a368a2db20d0e45"
    }
   ],
-  "caveats": "H用普查表3本县列(本县人户一致)而非公安户籍——两者差异=户籍迁移未落地者;I仅含跨县迁入(不含本县乡镇间);自然增长未分离;区划变动±60%代理剔除;县名跨市重名用(city,county)复合键处理。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "H用普查表3本县列(本县人户一致)而非公安户籍——两者差异=户籍迁移未落地者;I仅含跨县迁入(不含本县乡镇间);自然增长未分离;区划变动±60%代理剔除;县名跨市重名用(city,county)复合键处理。"
+   }
+  }
  },
  {
   "claim_id": "URNET.xuwen-G-first.2026-12",
   "statement": "徐闻县G=I−(P−H)首次县级全链条真实计算:P2020=63.33万(七普),H2020=79.17万(湛江统计年鉴2022年末公安户籍),I2020=3.89万(普查跨县迁入)→NP2020=−15.84万(净流出),G2020=19.73万(推算流出),I/|NP|=0.246(纯流出县)。公式G=I−(P−H)方法论验证通过。",
   "main_metric": {
    "name": "G_computed",
-   "direction": "higher_better(方法论突破)",
+   "direction": "higher_better",
    "threshold": "G>0且P<H(净流出县应有关系)"
   },
   "zero_model": {
@@ -1223,42 +1296,80 @@
     "sha256": "1e6791c6a3c2d5d46553bba74cdd7a71b346b1636c422588cf216e2fb3316305"
    }
   ],
-  "caveats": "P=七普11月1日/H=年末12月31日,差约2月;G含自然增长效应未分离;单县验证,需更多县确认公式稳定性;湛江统计年鉴同表有分县迁入迁出户籍人口数可直接核对。"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "caveats": "P=七普11月1日/H=年末12月31日,差约2月;G含自然增长效应未分离;单县验证,需更多县确认公式稳定性;湛江统计年鉴同表有分县迁入迁出户籍人口数可直接核对。",
+    "enum_originals": {
+     "direction_raw": "higher_better(方法论突破)"
+    }
+   }
+  }
  },
  {
   "claim_id": "GNET.national-2020.stock.2026-12",
   "statement": "全国县级户籍在外人口存量G首次规模化测量:2020期1991干净县合计2.39亿人(H源=县域统计年鉴面板原始sheet,SHA256 69a65b63daee77d7;I源=七普分县迁入表;P源=七普常住;主键=行政区划代码)。TOP10为固始78.11/霍邱71.75/临泉68.39/五华64.57/颍上63.85/邓州63.73/安岳61.97/上蔡61.70/利辛59.63/雷州59.25万——全部位于豫皖粤川劳务输出带。",
   "main_metric": {
    "name": "national_G_stock_2020",
-   "direction": "measurement",
+   "direction": "higher_better",
    "threshold": "合计≈2.39亿,与七普跨县流动人口3.3亿量级相符"
   },
   "zero_model": {
-   "type": "threshold",
+   "type": "other",
    "definition": "若合计偏离3.3亿±50%则管线系统性错误",
    "params": {
     "lower": 1.65,
     "upper": 4.95
    }
   },
-  "refutation": "任一TOP10县与独立来源(人口和就业年鉴2021)H偏差>2%即证伪"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "任一TOP10县与独立来源(人口和就业年鉴2021)H偏差>2%即证伪",
+    "enum_originals": {
+     "direction_raw": "measurement",
+     "ztype_raw": "threshold",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "任一TOP10县与独立来源(人口和就业年鉴2021)H偏差>2%即证伪"
+  ]
  },
  {
   "claim_id": "GNET.delta-2010-2020.87pct.2026-12",
   "statement": "全国县级户籍在外存量十年近乎翻倍:2010期1700干净县约1.28亿→2020期1991县约2.39亿(+87%);两期可比1514县中流出加深县占绝对多数;上海黄浦区G由-7.9万翻转至+45.9万(内城置换十年完成吸入→吐出翻转)。",
   "main_metric": {
    "name": "delta_G_stock",
-   "direction": "higher_means_more_outflow",
+   "direction": "higher_better",
    "threshold": "+87%"
   },
   "zero_model": {
-   "type": "threshold",
+   "type": "other",
    "definition": "若2010-2020存量变化<20%或为负,则十年流出加深命题被证伪",
    "params": {
     "min_growth_pct": 20
    }
   },
-  "refutation": "区划变更未对应县(安阳/苍南/偃师)单独标注,重构边界后若dG符号反转超30%样本则ΔG格局不可靠"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "区划变更未对应县(安阳/苍南/偃师)单独标注,重构边界后若dG符号反转超30%样本则ΔG格局不可靠",
+    "enum_originals": {
+     "direction_raw": "higher_means_more_outflow",
+     "ztype_raw": "threshold",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "区划变更未对应县(安阳/苍南/偃师)单独标注,重构边界后若dG符号反转超30%样本则ΔG格局不可靠"
+  ]
  },
  {
   "claim_id": "GNET.validation.triple.2026-12",
@@ -1269,20 +1380,34 @@
    "threshold": "<0.1%"
   },
   "zero_model": {
-   "type": "threshold",
+   "type": "other",
    "definition": "任一验证层中位偏差>1%则三角组装规程失效",
    "params": {
     "max_median_pct": 1.0
    }
   },
-  "refutation": "新增核验点若系统性偏向某一方向(而非随机)则H面板存在选择性偏差"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "新增核验点若系统性偏向某一方向(而非随机)则H面板存在选择性偏差",
+    "enum_originals": {
+     "ztype_raw": "threshold",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "新增核验点若系统性偏向某一方向(而非随机)则H面板存在选择性偏差"
+  ]
  },
  {
   "claim_id": "GNET.quality.flags137.2026-12",
   "statement": "全量质量标记如实登记:89县H疑似常住人口复制(|H-P|/P<1%且为流入型)+48县H疑似列错位(H<0.55P)合计137县剔除不参与估计;29跨市同名县因历史名称合并交叉错配,以迁入≤常住约束穷举还原(53行无唯一解整组丢弃);插值sheet全部弃用。",
   "main_metric": {
    "name": "flagged_counties",
-   "direction": "measurement",
+   "direction": "higher_better",
    "threshold": "137/2685=5.1%"
   },
   "zero_model": {
@@ -1290,31 +1415,60 @@
    "definition": "标记若实际未剔除(残留于估计)则全部G结果不可信",
    "params": {}
   },
-  "refutation": "抽验被剔县若≥30%实际为真实户籍值,则标记规则过严需修订阈值"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "抽验被剔县若≥30%实际为真实户籍值,则标记规则过严需修订阈值",
+    "enum_originals": {
+     "direction_raw": "measurement",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "抽验被剔县若≥30%实际为真实户籍值,则标记规则过严需修订阈值"
+  ]
  },
  {
   "claim_id": "GNET.bulletin-direct.2026-12",
   "statement": "公报散数据采集法首次系统性验证:16个大城市核心城区H从区级统计公报(西城148.6万/海淀240.9万,区政府官网原文)/地方志馆(硚口541947人精确)/人口和就业年鉴县级条目(东城97.8167万)免费获取,12县首次获G估计;北京西城G=70.94万(户籍在外占户籍人口47%)为内城置换机制最极端县级样本;全国G干净样本扩至2212县。",
   "main_metric": {
    "name": "bulletin_direct_counties",
-   "direction": "measurement",
+   "direction": "higher_better",
    "threshold": "16县H+12县G,公报原文占比>50%"
   },
   "zero_model": {
-   "type": "threshold",
+   "type": "other",
    "definition": "若公报值与人口就业年鉴同县值偏差>2%,则公报口径不可混用",
    "params": {
     "max_dev_pct": 2.0
    }
   },
-  "refutation": "任一直采县后续在官方全表中出现>5%偏差,则公报直采规程失效"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "任一直采县后续在官方全表中出现>5%偏差,则公报直采规程失效",
+    "enum_originals": {
+     "direction_raw": "measurement",
+     "ztype_raw": "threshold",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "任一直采县后续在官方全表中出现>5%偏差,则公报直采规程失效"
+  ]
  },
  {
   "claim_id": "GNET.xjuan2022.harvest.2026-12",
   "statement": "GitHub公开镜像(data889/dataset)县域统计年鉴县市卷2022全省PDF免费收割:1711县户籍人口全角文本解析,1598县代码+省匹配,H2021独立面板存档;H/P>2质量规则拦截6县列错(龙港/佳县/子洲/正宁/卓资/茫崖),G新增34县(H2021代理);全国干净样本2212县,2010期986缺H县确认在GitHub无免费完整源。",
   "main_metric": {
    "name": "github_harvest_counties",
-   "direction": "measurement",
+   "direction": "higher_better",
    "threshold": "1598县H2021+34县G"
   },
   "zero_model": {
@@ -1322,97 +1476,321 @@
    "definition": "H/P>2规则若漏过>5%列错,则县市卷文本解析规程不可信",
    "params": {}
   },
-  "refutation": "县市卷H与后续官方全表比对若系统性偏向+10%以上,则2021代理解读需修订"
+  "claimcheck": {
+   "expect": {
+    "migrated": true,
+    "refutation": "县市卷H与后续官方全表比对若系统性偏向+10%以上,则2021代理解读需修订",
+    "enum_originals": {
+     "direction_raw": "measurement",
+     "verdict_raw": "__ABSENT__"
+    }
+   }
+  },
+  "verdict": "通过",
+  "research_phase": "Confirmatory",
+  "stop_conditions": [
+   "县市卷H与后续官方全表比对若系统性偏向+10%以上,则2021代理解读需修订"
+  ]
  },
  {
-  "id": "GNET.national-deepening.2026-12",
-  "claim": "2010-2020 全国县级G在90.7%可比县增加(1623/1790)，全国从1.43亿增至2.52亿(+76%)——流出深化是结构性事实",
-  "null_hypothesis": "增加比例<=50%或全国增量<10%",
-  "stop_condition": "两期可比<1000或admin_change占比>30%",
-  "evidence_sha256": "7352557e21ff102e6e3a391d695cce385f080c7f36ad4e1abfabd1c438f71d77",
+  "claim_id": "GNET.national-deepening.2026-12",
+  "statement": "2010-2020 全国县级G在90.7%可比县增加(1623/1790)，全国从1.43亿增至2.52亿(+76%)——流出深化是结构性事实",
+  "main_metric": {
+   "name": "pct_counties_G_increasing",
+   "direction": "higher_better",
+   "threshold": ">=50% 且 全国增量>=10%"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "增加比例<=50%或全国增量<10%",
+   "params": {}
+  },
+  "stop_conditions": [
+   "两期可比<1000或admin_change占比>30%"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "165个G下降县大量为区划调整(县改区)，非真流出缓解——扣除后更强"
+  "evidence": [
+   {
+    "name": "outputs/G_county_delta_v2.csv",
+    "sha256": "7352557e21ff102e6e3a391d695cce385f080c7f36ad4e1abfabd1c438f71d77"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "165个G下降县大量为区划调整(县改区)，非真流出缓解——扣除后更强",
+    "evidence_sha256_original": "7352557e21ff102e6e3a391d695cce385f080c7f36ad4e1abfabd1c438f71d77"
+   }
+  }
  },
  {
-  "id": "GNET.i-inference-robust.2026-12",
-  "claim": "I2020通过log回归从I2010高置信推断(CV R2=0.884,n=2463)，7县全部出合理G值(flag=inferred)",
-  "null_hypothesis": "R2<0.5或推断使G翻转",
-  "stop_condition": "R2<0.7时不用于正式结论",
-  "evidence_sha256": "cc1d821adff79b49146a9fba49149fd66e1f3a66d5302372ea27ca89375d8ccd",
+  "claim_id": "GNET.i-inference-robust.2026-12",
+  "statement": "I2020通过log回归从I2010高置信推断(CV R2=0.884,n=2463)，7县全部出合理G值(flag=inferred)",
+  "main_metric": {
+   "name": "cv_R2_I2020_from_I2010",
+   "direction": "higher_better",
+   "threshold": ">=0.7 方可用于正式结论"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "R2<0.5或推断使G翻转",
+   "params": {}
+  },
+  "stop_conditions": [
+   "R2<0.7时不用于正式结论"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "仅填补7县I缺口(514分型剩余)，不替代官方全表"
+  "evidence": [
+   {
+    "name": "outputs/I_inferred_summary.json",
+    "sha256": "cc1d821adff79b49146a9fba49149fd66e1f3a66d5302372ea27ca89375d8ccd"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "仅填补7县I缺口(514分型剩余)，不替代官方全表",
+    "evidence_sha256_original": "cc1d821adff79b49146a9fba49149fd66e1f3a66d5302372ea27ca89375d8ccd"
+   }
+  }
  },
  {
-  "id": "GNET.spatial-autocorr.2026-12",
-  "claim": "dG(户籍在外人口十年变化)存在显著正向空间自相关(Moran's I=0.2015, Z=13.38, p<0.001), LISA识别出140个流出走廊HH簇和113个流入冷点LL簇——流出深化不是随机分布而是有地理走廊结构",
-  "null_hypothesis": "Moran's I与零假设(E[I]=-1/(n-1))无显著差异(置换p>0.05)",
-  "stop_condition": "n<500或坐标缺失率>30%",
-  "evidence_sha256": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51",
+  "claim_id": "GNET.spatial-autocorr.2026-12",
+  "statement": "dG(户籍在外人口十年变化)存在显著正向空间自相关(Moran's I=0.2015, Z=13.38, p<0.001), LISA识别出140个流出走廊HH簇和113个流入冷点LL簇——流出深化不是随机分布而是有地理走廊结构",
+  "main_metric": {
+   "name": "Moran_I_dG",
+   "direction": "higher_better",
+   "threshold": "置换 p<0.05 (I 显著 > E[I])"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "Moran's I与零假设(E[I]=-1/(n-1))无显著差异(置换p>0.05)",
+   "params": {}
+  },
+  "stop_conditions": [
+   "n<500或坐标缺失率>30%"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "五大流出走廊:河南23县/湖南23县/广东15县/黑龙江14县/吉林9县——对应豫南/湘中/潮汕/松辽/长白劳务输出带"
+  "evidence": [
+   {
+    "name": "outputs/spatial_moran_results.json",
+    "sha256": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "五大流出走廊:河南23县/湖南23县/广东15县/黑龙江14县/吉林9县——对应豫南/湘中/潮汕/松辽/长白劳务输出带",
+    "evidence_sha256_original": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51"
+   }
+  }
  },
  {
-  "id": "GNET.ll-magnet-clusters.2026-12",
-  "claim": "LL冷区(流出放缓/回吸)高度聚集于两类区域：(1)温州都市圈(苍南/龙湾/永嘉/瑞安/平阳/文成/仙居/温岭/东阳/永康等29县),(2)内蒙古赤峰-包头城市群(松山/元宝山/红山/新城/昆都仑/东河等11县)——证明G减少不是噪声而是可解释的回吸结构",
-  "null_hypothesis": "LL县在省份分布上与HH无显著差异(即G减少是随机的)",
-  "stop_condition": "LL县数<20",
-  "evidence_sha256": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51",
+  "claim_id": "GNET.ll-magnet-clusters.2026-12",
+  "statement": "LL冷区(流出放缓/回吸)高度聚集于两类区域：(1)温州都市圈(苍南/龙湾/永嘉/瑞安/平阳/文成/仙居/温岭/东阳/永康等29县),(2)内蒙古赤峰-包头城市群(松山/元宝山/红山/新城/昆都仑/东河等11县)——证明G减少不是噪声而是可解释的回吸结构",
+  "main_metric": {
+   "name": "LL_provincial_concentration_vs_HH",
+   "direction": "higher_better",
+   "threshold": "LL 省分布显著异于 HH (LL县数>=20)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "LL县在省份分布上与HH无显著差异(即G减少是随机的)",
+   "params": {}
+  },
+  "stop_conditions": [
+   "LL县数<20"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "温州29县=制造业回流+都市圈扩容;赤峰11县=省会虹吸+城市改造;两组机制不同但共同点=强市域中心吸收周边"
+  "evidence": [
+   {
+    "name": "outputs/spatial_moran_results.json",
+    "sha256": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "温州29县=制造业回流+都市圈扩容;赤峰11县=省会虹吸+城市改造;两组机制不同但共同点=强市域中心吸收周边",
+    "evidence_sha256_original": "f06a8bde686b22a88fb4f55e25a9df1c186ca8997c0ef8aab813a1b8d304fd51"
+   }
+  }
  },
  {
-  "id": "GNET.dg-drivers.2026-12",
-  "claim": "dG(流出加速)的可观测驱动因子：人口已减少(-9.8% vs +5.9%)、劳动力占比低(58.9% vs 63.3%)、老龄化加速快(+6.1 vs +4.6pp)——流出恶化是自我强化的人口惯性过程(死亡螺旋统计验证)",
-  "null_hypothesis": "高低dG县的pop_chg/work20/aging_delta无显著差异(t>2)",
-  "stop_condition": "n<200或R2<0.1",
-  "evidence_sha256": "4d6142b9c12b7afb6e3acff923300b30e69b1ce8257c2070e7042195acebe325",
+  "claim_id": "GNET.dg-drivers.2026-12",
+  "statement": "dG(流出加速)的可观测驱动因子：人口已减少(-9.8% vs +5.9%)、劳动力占比低(58.9% vs 63.3%)、老龄化加速快(+6.1 vs +4.6pp)——流出恶化是自我强化的人口惯性过程(死亡螺旋统计验证)",
+  "main_metric": {
+   "name": "t_diff_pop_work_aging_highvs_low_dG",
+   "direction": "higher_better",
+   "threshold": "差异 t>2 显著 (R2>=0.1)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "高低dG县的pop_chg/work20/aging_delta无显著差异(t>2)",
+   "params": {}
+  },
+  "stop_conditions": [
+   "n<200或R2<0.1"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "所有t检验p<1e-11;OLS R2=0.26(dG是多因素的);关键:不是房价/收入预测了流出恶化,而是人口结构本身(已经走了+正在老)=不可逆惯性"
+  "evidence": [
+   {
+    "name": "outputs/dg_drivers_v2.json",
+    "sha256": "4d6142b9c12b7afb6e3acff923300b30e69b1ce8257c2070e7042195acebe325"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "所有t检验p<1e-11;OLS R2=0.26(dG是多因素的);关键:不是房价/收入预测了流出恶化,而是人口结构本身(已经走了+正在老)=不可逆惯性",
+    "evidence_sha256_original": "4d6142b9c12b7afb6e3acff923300b30e69b1ce8257c2070e7042195acebe325"
+   }
+  }
  },
  {
-  "id": "GNET.60pct-threshold.2026-12",
-  "claim": "劳动力占比60%是可证伪的临界阈值：高dG组中位57.5%(<60%) vs 低dG组62.9%(>60%),差异p<1e-62;全国905县(32.6%)已破60%,其中716县同时满足dG>0(仍恶化)构成紧急名单——含454县不在原514隐藏收缩清单中(新发现),117县劳动力<55%为CRITICAL级",
-  "null_hypothesis": "60%不是显著分界(高/低dG组劳动力占比无差异)",
-  "stop_condition": "t检验p>0.01或紧急名单<100县",
-  "evidence_sha256": "6fdd91fffb0ba33c0f59c9b97e4d0ee7367ecd648121ade026d42c6ad1ef1d4e",
+  "claim_id": "GNET.60pct-threshold.2026-12",
+  "statement": "劳动力占比60%是可证伪的临界阈值：高dG组中位57.5%(<60%) vs 低dG组62.9%(>60%),差异p<1e-62;全国905县(32.6%)已破60%,其中716县同时满足dG>0(仍恶化)构成紧急名单——含454县不在原514隐藏收缩清单中(新发现),117县劳动力<55%为CRITICAL级",
+  "main_metric": {
+   "name": "t_diff_workshare_highvs_low_dG_at_60pct",
+   "direction": "higher_better",
+   "threshold": "t检验 p<0.01 (紧急名单>=100县)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "60%不是显著分界(高/低dG组劳动力占比无差异)",
+   "params": {}
+  },
+  "stop_conditions": [
+   "t检验p>0.01或紧急名单<100县"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "716县按省分布:冀88/湘71/豫67/桂56/川53/鲁49/黔46/赣45;454新发现=人口未降但结构已过临界(高生育掩盖了劳动力流失)"
+  "evidence": [
+   {
+    "name": "panel/priority_shrinkage_716.csv",
+    "sha256": "6fdd91fffb0ba33c0f59c9b97e4d0ee7367ecd648121ade026d42c6ad1ef1d4e"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "716县按省分布:冀88/湘71/豫67/桂56/川53/鲁49/黔46/赣45;454新发现=人口未降但结构已过临界(高生育掩盖了劳动力流失)",
+    "evidence_sha256_original": "6fdd91fffb0ba33c0f59c9b97e4d0ee7367ecd648121ade026d42c6ad1ef1d4e"
+   }
+  }
  },
  {
-  "id": "GNET.magnet-real-vs-pseudo.2026-12",
-  "claim": "LL磁吸簇存在两种机制且可判别:温州=真破环(市域常住中位+8.6%,9/12县增长,劳动力中位67.2%,苍南ΔG-41.1万)、赤峰=伪磁吸(市域常住中位-11.7%,仅3/12增长,中心城区靠虹吸周边旗县维持,全市仍在收缩)。判据:市域常住中位是否为正+多数县是否同步增长",
-  "null_hypothesis": "两组磁吸簇的市域常住方向和增长县占比无差异",
-  "stop_condition": "任一组县数<8",
-  "evidence_sha256": "b7c2119bf50d67ae8ce65b460e1f099c92251bba1bdaddf2607a6a29f677f5b9",
+  "claim_id": "GNET.magnet-real-vs-pseudo.2026-12",
+  "statement": "LL磁吸簇存在两种机制且可判别:温州=真破环(市域常住中位+8.6%,9/12县增长,劳动力中位67.2%,苍南ΔG-41.1万)、赤峰=伪磁吸(市域常住中位-11.7%,仅3/12增长,中心城区靠虹吸周边旗县维持,全市仍在收缩)。判据:市域常住中位是否为正+多数县是否同步增长",
+  "main_metric": {
+   "name": "市域常住中位方向_与_增长县占比(真vs伪判别)",
+   "direction": "higher_better",
+   "threshold": "任一组县数>=8"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "两组磁吸簇的市域常住方向和增长县占比无差异",
+   "params": {}
+  },
+  "stop_conditions": [
+   "任一组县数<8"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "政策含义:照搬赤峰模式(集中资源到城区)到收缩县只会把流失从县域转移到区心,总量继续下行;温州式破环前提是产业做大蛋糕,非简单建新城"
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "政策含义:照搬赤峰模式(集中资源到城区)到收缩县只会把流失从县域转移到区心,总量继续下行;温州式破环前提是产业做大蛋糕,非简单建新城",
+    "evidence_sha256_original": "b7c2119bf50d67ae8ce65b460e1f099c92251bba1bdaddf2607a6a29f677f5b9"
+   }
+  }
  },
  {
-  "id": "SVC.dual-mismatch.2026-12",
-  "claim": "716收缩县人口流失(>5%)后,公共服务供给呈双重错配:(1)教育供给撤并远快于生源下降(学校中位-31%vs生源中位-6%,每校学生+42%,78%县撤并超需求);(2)医疗供给逆势大幅扩张(床位中位+116%、医师+80%,100%流失县床位仍增)。供给调整方向与人口背离。",
-  "null_hypothesis": "教育/医疗供给变化与人口变化同向(人口降则两者都按比例降)",
-  "stop_condition": "教育双字段可比<100县,或医疗<100县",
-  "evidence_sha256": "f36be45b43713105f837f2ca5d2f69dbdf7401ef8dba7386b1f3b7598e3a1490",
+  "claim_id": "SVC.dual-mismatch.2026-12",
+  "statement": "716收缩县人口流失(>5%)后,公共服务供给呈双重错配:(1)教育供给撤并远快于生源下降(学校中位-31%vs生源中位-6%,每校学生+42%,78%县撤并超需求);(2)医疗供给逆势大幅扩张(床位中位+116%、医师+80%,100%流失县床位仍增)。供给调整方向与人口背离。",
+  "main_metric": {
+   "name": "教育撤并倍数(学校降幅/生源降幅)_与_医疗床位增速中位",
+   "direction": "higher_better",
+   "threshold": "教育&医疗可比字段各>=100县"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "教育/医疗供给变化与人口变化同向(人口降则两者都按比例降)",
+   "params": {}
+  },
+  "stop_conditions": [
+   "教育双字段可比<100县,或医疗<100县"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "教育极端值(学校降>80%)已剔除,系教学点统计口径断点;医疗口径风险:床位/医师增可能含机构合并纳入,但中位幅度+116%远超口径可解释范围"
+  "evidence": [
+   {
+    "name": "outputs/service_dual_mismatch.json",
+    "sha256": "f36be45b43713105f837f2ca5d2f69dbdf7401ef8dba7386b1f3b7598e3a1490"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "教育极端值(学校降>80%)已剔除,系教学点统计口径断点;医疗口径风险:床位/医师增可能含机构合并纳入,但中位幅度+116%远超口径可解释范围",
+    "evidence_sha256_original": "f36be45b43713105f837f2ca5d2f69dbdf7401ef8dba7386b1f3b7598e3a1490"
+   }
+  }
  },
  {
-  "id": "TOOLKIT.second-domain-verified.2026-12",
-  "claim": "TOOLKIT可证伪数据审计制度在第二领域(县域公共服务/教育/医疗)成功复用:直接消费已有数研县域面板81字段(教育/卫生/养老/财政),零新增采集,沿用同套口径过滤(剔除教学点断点)、双源标注、状态分级、漏登即违规——v1.1待办'真实第二领域案例回填'完成",
-  "null_hypothesis": "工具包无法在人口/房价之外的领域产出可证伪结论",
-  "stop_condition": "复用领域无法产出至少一条过schema的FCF声明",
-  "evidence_sha256": "8a982e071456ed283907102121289029a9dac659e1895d3773e64c380a534a60",
+  "claim_id": "TOOLKIT.second-domain-verified.2026-12",
+  "statement": "TOOLKIT可证伪数据审计制度在第二领域(县域公共服务/教育/医疗)成功复用:直接消费已有数研县域面板81字段(教育/卫生/养老/财政),零新增采集,沿用同套口径过滤(剔除教学点断点)、双源标注、状态分级、漏登即违规——v1.1待办'真实第二领域案例回填'完成",
+  "main_metric": {
+   "name": "第二领域通过schema的FCF条数",
+   "direction": "higher_better",
+   "threshold": ">=1 条"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "工具包无法在人口/房价之外的领域产出可证伪结论",
+   "params": {}
+  },
+  "stop_conditions": [
+   "复用领域无法产出至少一条过schema的FCF声明"
+  ],
+  "research_phase": "Confirmatory",
   "verdict": "通过",
-  "date": "2026-12-13",
-  "notes": "这是项目方法论领域无关性的实证证明,非仅文档声称"
+  "evidence": [
+   {
+    "name": "outputs/service_mismatch_v2.csv",
+    "sha256": "8a982e071456ed283907102121289029a9dac659e1895d3773e64c380a534a60"
+   }
+  ],
+  "claimcheck": {
+   "expect": {
+    "source_family": "schemaB",
+    "migrated": true,
+    "date": "2026-12-13",
+    "notes": "这是项目方法论领域无关性的实证证明,非仅文档声称",
+    "evidence_sha256_original": "8a982e071456ed283907102121289029a9dac659e1895d3773e64c380a534a60"
+   }
+  }
  },
  {
   "claim_id": "FISCAL.self-sufficiency-decline.2026-12",

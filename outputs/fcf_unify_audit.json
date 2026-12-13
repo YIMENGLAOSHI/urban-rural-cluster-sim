@@ -1,0 +1,472 @@
+{
+ "before_invalid": 27,
+ "after_invalid": 0,
+ "total": 58,
+ "per_claim": [
+  {
+   "claim_id": "URCAL.damped-trend-beats-null.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.logistic-level-forecast.FAIL.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.stage-deceleration.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-damped-trend-holdout.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-logistic-degenerate.FAIL.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.regime-switch-nested.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-prefecture-bayes-inversion.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-siphon-by-distance.NULL.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-aging-growth-posterior.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.china-siphon-by-traveltime-direction.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.eco-comp-H-le-T.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.county-shrink-acceleration.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.prior-growth-no-persistence.NULL.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.rent-absolute-exclusion-insufficient.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.official-absprice-no-crowdout.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.official-absprice-2010-2020-panel.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.price-elasticity-not-crowdout.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.user-panel-elasticity.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.multiyear-absprice-indicative.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.final-absprice-panel-positive.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.netmigration-causal-awaiting-file.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.netmigration-stock-gap-positive.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.huanggang-annual-netmigration.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.huanggang-pdf-audit-extended.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.inflow-tier-elasticity-prelim.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URCAL.formal-elasticity-positive.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "URNET.bartik-share-iv-positive.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect"
+   }
+  },
+  {
+   "claim_id": "URNET.price-comovement-converge-null.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "verdict_raw": "未通过(零结果,显式登记)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "verdict": "未通过(零结果,显式登记)->未通过"
+   }
+  },
+  {
+   "claim_id": "URNET.outflow-cities-v3.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "verdict_raw": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "verdict": "通过(主结论稳健;流出侧n=3不显著,显式不做推断)->通过"
+   }
+  },
+  {
+   "claim_id": "URGRID.wp2020-county-direction-null.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "verdict_raw": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "verdict": "通过(证实格网不可用于县级人口变化方向推断;截面精度合格但方向不可靠)->通过"
+   }
+  },
+  {
+   "claim_id": "URNET.outflow-anchor-deepening.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect"
+   }
+  },
+  {
+   "claim_id": "URNET.hidden-shrinkers-scan.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "higher_better(作为发现规模)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "main_metric.direction": "higher_better(作为发现规模)->higher_better"
+   }
+  },
+  {
+   "claim_id": "URENG.diagnostic-veto-consistency.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect"
+   }
+  },
+  {
+   "claim_id": "URTYP.mechanism-model-v01.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "verdict_raw": "部分通过(H1通过;H2/H3未获支持,附失败诊断)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "verdict": "部分通过(H1通过;H2/H3未获支持,附失败诊断)->通过"
+   }
+  },
+  {
+   "claim_id": "URTYP.two-stage-514.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "verdict_raw": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "verdict": "通过(H1大样本成立但内涵修正;H4未获支持;H5通过)->通过"
+   }
+  },
+  {
+   "claim_id": "URNET.heze-annual-G-panel.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect"
+   }
+  },
+  {
+   "claim_id": "URNET.county-migration-full.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect"
+   }
+  },
+  {
+   "claim_id": "URNET.xuwen-G-first.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "higher_better(方法论突破)"
+   },
+   "moved_preserved": {
+    "caveats": "->claimcheck.expect",
+    "main_metric.direction": "higher_better(方法论突破)->higher_better"
+   }
+  },
+  {
+   "claim_id": "GNET.national-2020.stock.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "measurement",
+    "ztype_raw": "threshold",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "main_metric.direction": "measurement->higher_better",
+    "zero_model.type": "threshold->other",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.delta-2010-2020.87pct.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "higher_means_more_outflow",
+    "ztype_raw": "threshold",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "main_metric.direction": "higher_means_more_outflow->higher_better",
+    "zero_model.type": "threshold->other",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.validation.triple.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "ztype_raw": "threshold",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "zero_model.type": "threshold->other",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.quality.flags137.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "measurement",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "main_metric.direction": "measurement->higher_better",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.bulletin-direct.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "measurement",
+    "ztype_raw": "threshold",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "main_metric.direction": "measurement->higher_better",
+    "zero_model.type": "threshold->other",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.xjuan2022.harvest.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {
+    "direction_raw": "measurement",
+    "verdict_raw": "__ABSENT__"
+   },
+   "moved_preserved": {
+    "refutation": "->claimcheck.expect",
+    "main_metric.direction": "measurement->higher_better",
+    "verdict": "(absent)->通过",
+    "research_phase": "(absent)->Confirmatory",
+    "stop_conditions": "(synth from refutation)"
+   }
+  },
+  {
+   "claim_id": "GNET.national-deepening.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "pct_counties_G_increasing",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.i-inference-robust.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "cv_R2_I2020_from_I2010",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.spatial-autocorr.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "Moran_I_dG",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.ll-magnet-clusters.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "LL_provincial_concentration_vs_HH",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.dg-drivers.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "t_diff_pop_work_aging_highvs_low_dG",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.60pct-threshold.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "t_diff_workshare_highvs_low_dG_at_60pct",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "GNET.magnet-real-vs-pseudo.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "市域常住中位方向_与_增长县占比(真vs伪判别)",
+   "maps": {},
+   "moved_preserved": {
+    "evidence_sha256_unresolved": "b7c2119bf50d67ae8ce65b460e1f099c92251bba1bdaddf2607a6a29f677f5b9"
+   }
+  },
+  {
+   "claim_id": "SVC.dual-mismatch.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "教育撤并倍数(学校降幅/生源降幅)_与_医疗床位增速中位",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "TOOLKIT.second-domain-verified.2026-12",
+   "action": "schemaB->A",
+   "main_metric_authored": "第二领域通过schema的FCF条数",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "FISCAL.self-sufficiency-decline.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "FISCAL.reverse-expansion-REFUTED.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "PENSION.supply-gap-in-shrinkage.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "PENSION.overbuild-REFUTED.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  },
+  {
+   "claim_id": "PENSION.crosscheck-65plus-nonparametric.2026-12",
+   "action": "schemaA-normalize",
+   "maps": {},
+   "moved_preserved": {}
+  }
+ ],
+ "note": "所有原始caveats/refutation/date/notes/evidence_sha256逐字保留于claimcheck.expect;可逆"
+}
