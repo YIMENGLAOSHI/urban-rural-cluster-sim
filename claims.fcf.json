@@ -2124,19 +2124,20 @@
  },
  {
   "claim_id": "URBAN.data-latency-liaoning-anomaly",
-  "statement": "数研县域面板中,辽宁各县户籍序列中位最新年份为2018,较其余大省(普遍2021)系统性滞约3年;该滞后与辽宁\"数据挤水分\"报道、阜新公报缺失、多座资源枯竭收缩城三项独立事实互咬合。同时数研户籍\"末位0\"占比9-14%(≈随机基线),无粗制整数造假指纹(诚实阴性结论);对普查人口的本福特检验系方法误用已公开纠偏。",
+  "statement": "数据质量六维(疏密/滞后/精度/冲突/残影/渠道)。残影通道实测证伪了\"辽宁省级官方数据滞后\":辽宁统计公报/年鉴按年准时(2023-2025公报齐,年鉴2021-2024连续),故数研面板\"最晚年2018\"系第三方汇编采集滞后(已降级)。但残影通道暴露官方留痕的指标级滞后——辽宁统计局2026-03-19信箱回复承认2024年鉴能源表仍为2022数据(经普年推迟一年)。另:数研户籍末位0=9-14%(≈随机)无整数造假指纹(阴性);普查人口本福特系误用已纠偏。结论:真空/滞后须在县级(阜新分县户籍缺失)与指标级定位,省级笼统滞后不成立。",
   "main_metric": {
-   "name": "liaoning_median_last_year_gap",
+   "name": "residue_channel_correction",
    "direction": "higher_better",
-   "threshold": "辽宁中位最晚年比全国低>=2年"
+   "threshold": "残影通道(发布日期戳/官方信箱)能否纠正面板推断出的滞后假象"
   },
   "zero_model": {
    "type": "other",
    "definition": "辽宁与其他省数据滞后无差异"
   },
   "stop_conditions": [
-   "若查明滞后仅因数研该面板收录口径而非辽宁官方断更,则降级为源侧问题",
-   "末位0比例若接近随机则精度维度证伪造假指纹"
+   "若辽宁官方页面显示公报/年鉴确曾断更数年则推翻降级(相反)",
+   "若第三方面板滞后被证为地方真实滞后则撤销降级",
+   "精度末位0接近随机→无造假指纹成立"
   ],
   "research_phase": "Exploratory",
   "verdict": "通过",
@@ -2144,6 +2145,34 @@
    {
     "name": "data_quality_dims.json",
     "sha256": "8c8e769425b817658e3d82e4a9e4d15dbe42e068d2f26ef461aaf4b3828cfc7e"
+   },
+   {
+    "name": "DATA_QUALITY_六维.md#8残影通道实测",
+    "sha256": "182be5b2d5d812ac3ad2535a2a433825b89fecae117a6ee9eec2d77eec6e0ab6"
+   }
+  ]
+ },
+ {
+  "claim_id": "URBAN.stat-health-quadrant-targeting",
+  "statement": "把统计健康度(数研序列长度+最晚年+经济字段覆盖+冲突标志)与复合风险二维叠加,2212县分四象限:Q1高危×数据盲区576县(26.0%)为\"实体在塌+数据又薄\"的双重盲区,数据真空县在Q1占18%(>全体14%)。两维相关r=0.27,定位为治理优先级工具而非解释模型。注意:健康度基于第三方面板采集,残影通道已证明其可能滞后,故Q1须以县级公报复核后方可定为真盲区。",
+  "main_metric": {
+   "name": "q1_share",
+   "direction": "higher_better",
+   "threshold": "Q1(高危×数据盲区)占20-30%区间为合理"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "高危县与数据薄弱县相互独立(Q1占比=风险率×盲区率)"
+  },
+  "stop_conditions": [
+   "若Q1占比与随机独立预期无差则证伪定位价值"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "stat_health_quadrant.csv",
+    "sha256": "4b691dc4ceff9de8d27ec76b89cbca44aafcae902220af537ffb0fb3ab387eb5"
    }
   ]
  }
