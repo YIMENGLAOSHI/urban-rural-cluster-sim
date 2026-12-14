@@ -2225,5 +2225,31 @@
     "sha256": "cb9e416d6be1da90e97c65379636a28656fb1acefca7a58975a781749c8b91f8"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.urban-district-double-invisibility",
+  "statement": "市辖区双重不可见(双尾失明):主流县域财政面板(数研县域统计年鉴系)结构性排除核心市辖区,126个缺分县户籍单元与2212复合风险覆盖县代码重叠为0。缺考单元呈双尾分布——G3能力型真空子集(黑龙江/伊春/鹤岗等47区)常住十年中位-17.2%(为覆盖面板中位-2.9%的约6倍,最极端平房区-73.9%),G4口径型子集(深圳/珠海等21区)中位+55.4%。即监测体系对塌得最快与涨得最快的市辖区同时失焦,全国收缩画像被系统性平滑。",
+  "main_metric": {
+   "name": "g3_subset_median_vs_covered",
+   "direction": "higher_better",
+   "threshold": "G3子集中位降幅显著大于覆盖面板(>=2倍)"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "缺考市辖区与覆盖县降幅分布无差异"
+  },
+  "stop_conditions": [
+   "若存在含核心市辖区分县财政的主流面板则推翻\"结构性排除\"",
+   "若G3子集中位与覆盖面板无显著差则证伪",
+   "口径型子集高增长可能仅反映区划扩张需口径核对"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "G_ticket_126.csv",
+    "sha256": "6f6a606cd35cc57316fb31c954a8d9f47ab42e386f6def21091f59f04dc92bd4"
+   }
+  ]
  }
 ]
