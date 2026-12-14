@@ -1,0 +1,114 @@
+{
+ "A": 782,
+ "B": 716,
+ "A∩B": 309,
+ "chance_expected": 201.5,
+ "enrichment_x": 1.5,
+ "A∩B∩Q1": 126,
+ "A∩B∩Q1∩HH": 0,
+ "prov_top": {
+  "湖南省": 47,
+  "河北省": 45,
+  "四川省": 24,
+  "河南省": 23,
+  "山东省": 23,
+  "江西省": 21,
+  "陕西省": 20,
+  "江苏省": 17,
+  "福建省": 15,
+  "广东省": 14
+ },
+ "top10": [
+  {
+   "county": "建湖县",
+   "province": "江苏省",
+   "city": "盐城市",
+   "chg_pct_20_21": -1.92,
+   "H2020_wan": 76.47,
+   "H2021_wan": 75.0,
+   "composite_risk": NaN
+  },
+  {
+   "county": "惠民县",
+   "province": "山东省",
+   "city": "滨州市",
+   "chg_pct_20_21": -1.84,
+   "H2020_wan": 65.2,
+   "H2021_wan": 64.0,
+   "composite_risk": NaN
+  },
+  {
+   "county": "彭泽县",
+   "province": "江西省",
+   "city": "九江市",
+   "chg_pct_20_21": -1.75,
+   "H2020_wan": 36.95,
+   "H2021_wan": 36.3,
+   "composite_risk": NaN
+  },
+  {
+   "county": "分宜县",
+   "province": "江西省",
+   "city": "新余市",
+   "chg_pct_20_21": -1.75,
+   "H2020_wan": 34.61,
+   "H2021_wan": 34.0,
+   "composite_risk": NaN
+  },
+  {
+   "county": "阜宁县",
+   "province": "江苏省",
+   "city": "盐城市",
+   "chg_pct_20_21": -1.67,
+   "H2020_wan": 110.34,
+   "H2021_wan": 108.5,
+   "composite_risk": NaN
+  },
+  {
+   "county": "东台市",
+   "province": "江苏省",
+   "city": "盐城市",
+   "chg_pct_20_21": -1.6,
+   "H2020_wan": 107.22,
+   "H2021_wan": 105.5,
+   "composite_risk": NaN
+  },
+  {
+   "county": "资兴市",
+   "province": "湖南省",
+   "city": "郴州市",
+   "chg_pct_20_21": -1.4,
+   "H2020_wan": 37.12,
+   "H2021_wan": 36.6,
+   "composite_risk": NaN
+  },
+  {
+   "county": "元氏县",
+   "province": "河北省",
+   "city": "石家庄市",
+   "chg_pct_20_21": -1.37,
+   "H2020_wan": 44.61,
+   "H2021_wan": 44.0,
+   "composite_risk": NaN
+  },
+  {
+   "county": "射阳县",
+   "province": "江苏省",
+   "city": "盐城市",
+   "chg_pct_20_21": -1.21,
+   "H2020_wan": 93.63,
+   "H2021_wan": 92.5,
+   "composite_risk": NaN
+  },
+  {
+   "county": "响水县",
+   "province": "江苏省",
+   "city": "盐城市",
+   "chg_pct_20_21": -1.12,
+   "H2020_wan": 61.89,
+   "H2021_wan": 61.2,
+   "composite_risk": NaN
+  }
+ ],
+ "note": "四层确认: A=户籍转降(可信带±5%,FCF#72) B=716紧急名单 D=LISA HH走廊(Q1象限来自复合风险面板); 富集倍数=观测/独立期望"
+}
