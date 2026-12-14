@@ -1,5 +1,10 @@
 # 城乡发展模式层级组合与城市群动态仿真工程 (`urban_rural_cluster_sim`)
 
+
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-13 · 202 次提交 · **独立工具产品**
+> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+
 本工程严格依据《城乡发展模式层级组合体系研究报告.pdf》与《可以.docx》的理论重构，结合 GitHub 开源城市与区域仿真模型架构（[UDST/urbansim](https://github.com/UDST/urbansim)、[martnzach-wq/KNOWING-integrated-SD-model](https://github.com/martnzach-wq/KNOWING-integrated-SD-model)、[EMob-Lab/MnMS](https://github.com/EMob-Lab/MnMS)）工程化实现。
 
 ## 工程结构
