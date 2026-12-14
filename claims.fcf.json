@@ -2409,7 +2409,7 @@
    "threshold": 50
   },
   "zero_model": {
-   "type": "base_rate",
+   "type": "matched_random",
    "definition": "零假设=户籍下降县占比≤50%(自然波动);观测70.0%且集中分布于已知流出走廊则通过",
    "params": {
     "band_n": 1117,
