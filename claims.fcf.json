@@ -2175,5 +2175,30 @@
     "sha256": "4b691dc4ceff9de8d27ec76b89cbca44aafcae902220af537ffb0fb3ab387eb5"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.liaoning-yearbook-latency",
+  "statement": "残影通道规模化样板:读辽宁省政府官网年鉴发布索引(纯日期戳,不爬数据)。辽宁年鉴按口径(数据年T-1)准时,近年数据年末→发布中位约15个月,无省级断更;但辽宁统计局局长信箱2026-03-19证实2024年鉴\"按行业分主要能源品种消费量\"表仍为2022数据(经普年推迟),该指标滞后达3年。即\"书按时出版≠每表按时\",数据真空/滞后须落到指标级与县级定位。方法对各省官网年鉴索引可复制。",
+  "main_metric": {
+   "name": "indicator_level_lag_years",
+   "direction": "higher_better",
+   "threshold": ">=2年指标级滞后且与省级准时并存"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "省级年鉴已断更或所有指标同步滞后"
+  },
+  "stop_conditions": [
+   "若省级年鉴索引确有多年缺失则改判为省级断更",
+   "若能源表实为2023则撤销指标级异常"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "liaoning_yearbook_latency.json",
+    "sha256": "8ff6ac8900c996a87dbc248d61b6e5d165f7b4c21b7b2e4c1445f34c598b4603"
+   }
+  ]
  }
 ]
