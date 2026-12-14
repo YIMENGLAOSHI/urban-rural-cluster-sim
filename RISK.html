@@ -59,6 +59,12 @@ a{color:#7fb2ff}
   </div>
 
   <div class="panel">
+    <h2>双尾失明：缺考市辖区 vs 覆盖县的常住降幅分布〔FCF #68〕</h2>
+    <div id="tails" style="width:100%;height:380px"></div>
+    <div class="disc" style="margin-top:10px">主流县域面板结构性不含核心市辖区：缺考单元左尾密集（−40~0，含平房−73.9%等极端收缩），右尾延伸到+130%（深圳/珠海类暴涨区）——两端极端同时不可见，全国收缩画像被系统性平滑。</div>
+  </div>
+
+  <div class="panel">
     <h2>Top 40 最该盯的县</h2>
     <table id="tbl"><thead><tr>
       <th>县</th><th>省</th><th>常住十年</th><th>2020自给率</th><th>老龄化%</th><th>复合风险</th><th>数据</th>
@@ -126,7 +132,23 @@ document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{
   document.querySelectorAll('.mode button').forEach(x=>x.classList.remove('on'));
   b.classList.add('on');mode=b.dataset.mode;render();
 });
-window.addEventListener('resize',()=>chart&&chart.resize());
+let tchart=null;
+fetch('docs/assets/tails_data.json').then(r=>r.json()).then(j=>{
+  tchart=echarts.init(document.getElementById('tails'));
+  tchart.setOption({
+    backgroundColor:'transparent',
+    tooltip:{trigger:'axis'},
+    legend:{data:['缺考126单元','覆盖2212县'],textStyle:{color:'#9fb2d6'},top:0},
+    grid:{left:50,right:20,top:30,bottom:40},
+    xAxis:{type:'category',data:j.bins,axisLabel:{color:'#8ea2c4',fontSize:10,interval:1,rotate:40},name:'常住十年降幅%',nameTextStyle:{color:'#8ea2c4'}},
+    yAxis:{type:'log',logBase:10,axisLabel:{color:'#8ea2c4'},splitLine:{lineStyle:{color:'#223055'}}},
+    series:[
+      {name:'缺考126单元',type:'bar',data:j.missing126,itemStyle:{color:'#d9534f'}},
+      {name:'覆盖2212县',type:'bar',data:j.covered,itemStyle:{color:'#3fa66b'}}
+    ]
+  });
+});
+window.addEventListener('resize',()=>{chart&&chart.resize();tchart&&tchart.resize();});
 </script>
 </body>
 </html>

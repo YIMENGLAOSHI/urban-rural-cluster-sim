@@ -2251,5 +2251,30 @@
     "sha256": "6f6a606cd35cc57316fb31c954a8d9f47ab42e386f6def21091f59f04dc92bd4"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.vacuum-reversibility-layer-split",
+  "statement": "真空可逆性层间分化:批量补发(A型日期戳)显示L1省级年鉴真空已自愈——辽宁2012-2014三卷2014-12-29同日补发、江苏2015-2019五卷2020-01-19同日补发,且2014-2020数字政务期后L1无新真空(三省均准时);但L3县级载体零自愈——阜新2012-2024年鉴仍须信箱申请,且阜新公报2013年为永久疤痕(周围年份齐全、十年未补)。结论:修复靠脉冲投入不靠时间自发,层间不传导,层间自愈率之差(L1≈100% vs L3≈0%)即投资缺口度量。",
+  "main_metric": {
+   "name": "selfheal_rate_gap_L1_vs_L3",
+   "direction": "higher_better",
+   "threshold": "L1自愈且L3零自愈同时成立"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "L3随时间自然弥合(如阜新年鉴近年自行公开)或L1存在未补省份"
+  },
+  "stop_conditions": [
+   "若某省省级年鉴至今无在线版则\"L1基本自愈\"证伪",
+   "若阜新年鉴期间自行公开电子版则L3零自愈证伪"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "FRAMEWORK_数据即信号_v1.md#12",
+    "sha256": "303fb62b8f5ab0d950836ee5908f69abcc0663b324112625b46407be34828568"
+   }
+  ]
  }
 ]
