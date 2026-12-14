@@ -31,7 +31,7 @@ python3 -m unittest discover -s tests -v
 本仓库随附 [`VERIFICATION_REPORT.md`](VERIFICATION_REPORT.md)：以中外历史与当代城乡发展案例（国家发改委收缩城市四类诱因、鹤岗/玉门/淮北、新安江与潮白河跨省生态补偿、2001–2011 撤点并校、增减挂钩/重庆地票、韧性城市冗余设计、夕张市破产反例等）逐条验证模型的 8 组可证伪假设，并据结论修正了：
 
 - ⑤回补闸（新增"权利人所得 ≥ 60%"硬门）
-- ④半径闸（绝对可达 → 叠加"势差/贴大都市"净虹吸判定）
+- ④半径闸（绕对可达 → 叠加"势差/贴大都市"净虹吸判定）
 - η 阈值（固定 → 距离×阶段×初始差距 动态）
 - 教育预警（在校生降幅 → 撤并系数>2 + 上学时长>0.5h）
 - 新增"红线4：精简即剥夺"与引擎中的夕张式"财政–人口死亡螺旋"负反馈
@@ -59,6 +59,7 @@ python3 -m unittest discover -s tests -v
 | [garden-simulator](https://github.com/yimeng2026/garden-simulator) | 模型/仿真引擎来源 |
 | [garden-registry](https://github.com/yimeng2026/garden-registry) | 运营登记与开工判定 |
 | [garden-null-registry](https://github.com/yimeng2026/garden-null-registry) | 距离-收缩 null 登记（§近城） |
+| [garden-cea](https://github.com/yimeng2026/garden-cea) | 产业园区迁移与城乡模式耦合（算力余热园区等直接相关） |
 
 **完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
 
@@ -72,5 +73,3 @@ python3 -m unittest discover -s tests -v
 - 新领域接入教程：[`docs/toolkit_quickstart.md`](docs/toolkit_quickstart.md)（以县域教育资源审计为例，六步 30 分钟）
 - 许可：代码 MIT，数据与文档 CC BY 4.0 署名（见 `LICENSE`）；无偿公开模板，供他人申请复用，本人不申请专利、不持权益。
 - 实战检验：14 县试点（覆盖率 71.4%）、两次 AI 农场文拦截、四处双源冲突留痕、一次引擎 bug 回灌发现、一次自我更正。
-
-| [garden-cea](https://github.com/yimeng2026/garden-cea) | 产业园区迁移与城乡模式耦合（算力余热园区等直接相关） |
