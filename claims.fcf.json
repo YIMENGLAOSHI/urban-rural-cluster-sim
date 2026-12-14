@@ -2305,5 +2305,30 @@
     "sha256": "fa6c19da0b23714d5f5b6c7dd5cbd91cd6bbda700988a687ede19e31b1802fcf"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.quad-overlap-priority",
+  "statement": "四重叠加(高危象限Q1x716紧急名单x126缺H工单x财政弱ss20<0.3):≥2项832县,三项全中226县为治理最高优先级交集(湖南/辽宁/广东集中,榜首衡阳县-19.5%/ss0.16/风险1.37),四项全中0——因126缺H全为市辖区而716名单主体为县/县级市,两榜结构互斥,与FCF68双尾失明互证而非矛盾。交集榜=把复合风险、紧急名单、数据缺口、财政承压四套体系合成的统一治理排序工具。",
+  "main_metric": {
+   "name": "triple_overlap_count",
+   "direction": "higher_better",
+   "threshold": "三项全中显著超过独立预期乘积"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "四体系交集数等于独立随机预期"
+  },
+  "stop_conditions": [
+   "若交集数低于独立预期则证伪协同性",
+   "若716市辖区化修订后出现四项全中则更新"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "quad_overlap_ranking.csv",
+    "sha256": "98f7fc8592f5eaf20bfa29867909c61862a40482a92cfbdb38d0b25cf03321fe"
+   }
+  ]
  }
 ]

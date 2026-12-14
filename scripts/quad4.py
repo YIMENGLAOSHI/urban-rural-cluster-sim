@@ -1,0 +1,25 @@
+import sys,pandas as pd
+sys.stdout.reconfigure(encoding='utf-8')
+base=r'D:\_urbansim_work\urban_rural_cluster_sim'
+q=pd.read_csv(base+r'\outputs\stat_health_quadrant.csv',encoding='utf-8-sig')
+q['code']=q['code'].astype(str).str.split('.').str[0].str.zfill(6)
+q['q1']=q['quadrant'].astype(str).str.startswith('Q1').astype(int)
+q['fisc_weak']=(q['ss20']<0.3).astype(int)
+s7=pd.read_csv(base+r'\panels\priority_shrinkage_716.csv' if False else base+r'\panel\priority_shrinkage_716.csv',encoding='utf-8-sig')
+def nm(c): return str(c).strip()
+s7set=set(s7['county_name'].astype(str).map(nm))
+q['in716']=q['county'].astype(str).map(nm).isin(s7set).astype(int)
+g=pd.read_csv(base+r'\outputs\G_ticket_126.csv',encoding='utf-8-sig')
+gset=set(g['county_code'].astype(str).str.split('.').str[0].str.zfill(6))
+q['inG126']=q['code'].isin(gset).astype(int)
+q['score']=q['q1']+q['in716']+q['inG126']+q['fisc_weak']
+m=q[q['score']>=2].sort_values(['score','composite_risk'],ascending=[False,False])
+m.to_csv(base+r'\outputs\quad_overlap_ranking.csv',index=False,encoding='utf-8-sig')
+n=len(m)
+print('四重叠加(≥2项)县数:',n)
+for k in [4,3,2]:
+    print(' %d项全中: %d'%(k,(m['score']==k).sum()))
+print('\n四项全中县(%d):'%((m['score']==4).sum()))
+print(m[m['score']==4][['county','province','decline','ss20','composite_risk']].head(12).to_string(index=False))
+print('\n三项全中 Top8:')
+print(m[m['score']==3][['county','province','decline','ss20','composite_risk']].head(8).to_string(index=False))
