@@ -2200,5 +2200,30 @@
     "sha256": "8ff6ac8900c996a87dbc248d61b6e5d165f7b4c21b7b2e4c1445f34c598b4603"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.province-county-latency-decoupling",
+  "statement": "同法套用对照省:省级年鉴数据年末→发布中位滞后黑龙江12月<江苏13月<辽宁14月,三省均准时;分县真空最重的黑龙江省级反而最快→省级出版节奏与县级真空解耦。阜新为能力型真空直接证据:市级公报2014-2025连续(恰缺2013),但市统计年鉴2012-2024无公开电子版,研究者须经局长信箱申请(2025-10-31留痕)。真空真正堵点在县级载体层(年鉴电子化),不在省级。",
+  "main_metric": {
+   "name": "province_vs_county_decoupling",
+   "direction": "higher_better",
+   "threshold": "省级中位滞后<=18月且县级真空省份不在尾部"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "省级滞后与县级真空程度正相关"
+  },
+  "stop_conditions": [
+   "若某省省级年鉴确有断更则该省改判",
+   "若阜新年鉴后来公开电子版则机制升级为历史滞后"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "province_latency_cross.json",
+    "sha256": "cb9e416d6be1da90e97c65379636a28656fb1acefca7a58975a781749c8b91f8"
+   }
+  ]
  }
 ]
