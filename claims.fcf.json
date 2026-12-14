@@ -2397,5 +2397,45 @@
     "sha256": "98f7fc8592f5eaf20bfa29867909c61862a40482a92cfbdb38d0b25cf03321fe"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.hukou-turn-declining-2020-21",
+  "research_phase": "Confirmatory",
+  "verdict": "通过",
+  "statement": "七普后第一年(2020年末→2021年末),全国县级户籍人口已出现普遍收缩:1,295个双期可比县中,可信带(单年|ΔH|≤5%,剔除104个口径断裂县)内1,117县有782县(70.0%)户籍下降,下降中位−0.60%/年——户籍为慢变量,其转降标志着流出已超过自然增长,收缩进入不可逆确认阶段;省份集中湖南57/四川56/河北52/陕西48,与五大流出走廊一致",
+  "main_metric": {
+   "name": "band_declining_pct",
+   "direction": "higher_better",
+   "threshold": 50
+  },
+  "zero_model": {
+   "type": "base_rate",
+   "definition": "零假设=户籍下降县占比≤50%(自然波动);观测70.0%且集中分布于已知流出走廊则通过",
+   "params": {
+    "band_n": 1117,
+    "declining": 782,
+    "pct": 70.0,
+    "median_pct": -0.6
+   }
+  },
+  "stop_conditions": [
+   "可信带下降占比<50%即证伪",
+   "若口径断裂县占比>20%则样本不可信需降级",
+   "若H2021来源年份口径被证伪非2021年末则撤回"
+  ],
+  "evidence": [
+   {
+    "name": "outputs/hukou_decline_analysis.json",
+    "sha256": "93d30542750a1fe411c7865accd518d2fb27144042e43a75d1c22aaa41847889"
+   },
+   {
+    "name": "outputs/hukou_decline_2020_2021.csv",
+    "sha256": "ceff01720faf33781ccc524244f03535893a13f809d03a77371a39f5de20ad8b"
+   },
+   {
+    "name": "panel/H_panel_2021_xjuan.csv",
+    "sha256": "a18c7c2323e56c1a51b462def02e95f08badaecb9e54d37c7453ac2238889dfd"
+   }
+  ]
  }
 ]
