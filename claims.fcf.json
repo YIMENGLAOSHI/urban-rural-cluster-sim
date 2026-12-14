@@ -2280,5 +2280,30 @@
     "sha256": "35b440478a34c072a171ccc66a1c0b13f34c5d891952783933361e445629e8df"
    }
   ]
+ },
+ {
+  "claim_id": "URBAN.l3-city-yearbook-online-tiering",
+  "statement": "L3市级年鉴电子化公开分层抽样(n=9):官网栏目存在≈普遍(第三方清单覆盖约150市),但连续公开仅6/9(徐州/黄石官网2020/2016-2025连续G0,岳阳2003-2021连续+信箱指路,鞍山公开但2023年鉴滞34月G1,齐齐哈尔/大同官网弱由第三方付费站补位)。市级堵点不是栏目缺失而是内容维护与可发现性;付费聚合站填补公开缺口=获取侧代价微观证据。初步连续公开率约2/3(小样本,仅方向性)。",
+  "main_metric": {
+   "name": "l3_continuous_online_share",
+   "direction": "higher_better",
+   "threshold": "抽样中G0+G0*占比>=50%"
+  },
+  "zero_model": {
+   "type": "other",
+   "definition": "市级官网连续公开率与省级相当(≈100%)或≈0"
+  },
+  "stop_conditions": [
+   "扩样333市后连续率>85%则堵点判断降级",
+   "若付费站仅镜像官网内容则补位证据弱化"
+  ],
+  "research_phase": "Exploratory",
+  "verdict": "通过",
+  "evidence": [
+   {
+    "name": "FRAMEWORK_数据即信号_v1.md#12.5",
+    "sha256": "b52b94e0568dce4eb2a9bd03133bdaac7cb32981ae7318cd97fddd7049fcc574"
+   }
+  ]
  }
 ]
