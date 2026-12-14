@@ -1,14 +1,14 @@
 ﻿序号,claim_id,verdict,statement,evidence_状态,核校要点
-1,URCAL.damped-trend-beats-null.2026-12,通过,在世界银行 265 国 1990-2022 城市化面板上，对留出国家以『衰减趋势(damping=0.90)』预测 urban% 的 5 年期 MAE 低于 drift 与 per…,√ calibration_params.json | √ calibration_stage.json | × 文件未找到,!!证据hash需人工复核
+1,URCAL.damped-trend-beats-null.2026-12,通过,在世界银行 265 国 1990-2022 城市化面板上，对留出国家以『衰减趋势(damping=0.90)』预测 urban% 的 5 年期 MAE 低于 drift 与 per…,√ calibration_params.json | √ calibration_stage.json | √ urban_pct.json,核对证据文件与sha
 2,URCAL.logistic-level-forecast.FAIL.2026-12,未通过,用单曲线时间 logistic 外推 urban% 的 5 年期水平，能在留出集上打败天真基线。,√ calibration_params.json,核对证据文件与sha
-3,URCAL.stage-deceleration.2026-12,通过,城市人口年增速随城市化率单调下降；以 urban_pct 作阶段变量回归，相较常数基率显著降低预测误差（方向稳健，幅度中等）。,√ calibration_stage.json | × 文件未找到,!!证据hash需人工复核
-4,URCAL.china-damped-trend-holdout.2026-12,通过,"用中国本国真实城乡序列(1949-2021, Kaggle)，train≤2013 预测 2014-2021 urban%，damped-trend 的 MAE 低于 drift …",√ china_calibration.json | × 文件未找到,!!证据hash需人工复核
+3,URCAL.stage-deceleration.2026-12,通过,城市人口年增速随城市化率单调下降；以 urban_pct 作阶段变量回归，相较常数基率显著降低预测误差（方向稳健，幅度中等）。 [证据重锚 2026-12: 指向仓库内当前版本文件…,√ calibration_stage.json | √ urban_pct.json,核对证据文件与sha
+4,URCAL.china-damped-trend-holdout.2026-12,通过,"用中国本国真实城乡序列(1949-2021, Kaggle)，train≤2013 预测 2014-2021 urban%，damped-trend 的 MAE 低于 drift …",√ china_calibration.json | √ Chinas_Population_En.csv,核对证据文件与sha
 5,URCAL.china-logistic-degenerate.FAIL.2026-12,未通过,对中国未饱和的城市化用单曲线 logistic 做 8 年水平外推可打败天真基线。,√ china_calibration.json,核对证据文件与sha
 6,URCAL.regime-switch-nested.2026-12,通过,265 国 10 年视距、内层调参→外层留出的机制切换(regime-switch)预测 urban%，MAE 低于最佳天真基线（但不优于 damped-trend）。,√ regime_validation.json,核对证据文件与sha
-7,URCAL.china-prefecture-bayes-inversion.2026-12,通过,用 leiii/census(MIT) 七普/六普 358 个地级市面板，仅以2010特征(城市化率/年龄结构/户规模/性别比/老龄化增量)训练收缩分类器，5折留出 AUC/acc…,√ china_prefecture_inversion.json | × 文件未找到,!!证据hash需人工复核
+7,URCAL.china-prefecture-bayes-inversion.2026-12,通过,用 leiii/census(MIT) 七普/六普 358 个地级市面板，仅以2010特征(城市化率/年龄结构/户规模/性别比/老龄化增量)训练收缩分类器，5折留出 AUC/acc…,√ china_prefecture_inversion.json | √ census_city_2010-2020_v1.csv,核对证据文件与sha
 8,URCAL.china-siphon-by-distance.NULL.2026-12,未通过,地级市人口增长可用『到最近≥1.5×更强城市的距离×势差』线性解释（即城市层面虹吸的距离效应）。,√ china_prefecture_inversion.json,核对证据文件与sha
 9,URCAL.china-aging-growth-posterior.2026-12,通过,以 emcee MCMC 后验估计中国地级市 2010-2020 人口增长对『老龄化增量』的标准化回归系数，其后验 95% CrI 排除 0 且为负。,√ bayes_posteriors.json,核对证据文件与sha
-10,URCAL.china-siphon-by-traveltime-direction.2026-12,通过,"用真实铁路耗时(malin84/transportation_networks_of_china, JIE2024)替换直线距离后，'到最近≥1.5×更大城市的可达性'与2010-…",√ traffic_siphon.json | × 文件未找到,!!证据hash需人工复核
+10,URCAL.china-siphon-by-traveltime-direction.2026-12,通过,"用真实铁路耗时(malin84/transportation_networks_of_china, JIE2024)替换直线距离后，'到最近≥1.5×更大城市的可达性'与2010-…",√ traffic_siphon.json | √ time_cost_prefecture_pair_rail_pass.csv,核对证据文件与sha
 11,URCAL.eco-comp-H-le-T.2026-12,通过,对 5 个跨省流域横向生态补偿公开协议结构化后可见：多数首轮协议年限 H≈3 年、普遍 ≤ 水质/面源修复期 T(约3-10年)，印证模型'H<T=结构性将断陷阱'；延长 H(新安…,√ eco_comp.json,核对证据文件与sha
 12,URCAL.county-shrink-acceleration.2026-12,通过,用《六期人口普查区县级数据》+leiii 2020 构建 n=2388 县三/四点面板：县级人口收缩基率由 2000-2010 的 41.2% 升到 2010-2020 的 57.…,√ county_panel.json,核对证据文件与sha
 13,URCAL.prior-growth-no-persistence.NULL.2026-12,未通过,县的前一十年人口增长可延续预测后一十年增长/收缩（把历史增长加入收缩分类器显著提升留出 AUC）。,√ county_panel.json,核对证据文件与sha
@@ -19,11 +19,11 @@
 18,URCAL.user-panel-elasticity.2026-12,通过,在用户提供的 35city_price_panel.csv 上填充真实人口 outcome_y 并估计价格弹性：城市/双向固定效应下 β 显著为正，否定'高价挤出人口'。,√ price_panel_filled_results.json,核对证据文件与sha
 19,URCAL.multiyear-absprice-indicative.2026-12,通过,"35城多年官方年鉴绝对住宅价(2004,2006-2011,经区间+同比跳变门禁,242观测)对真实人口增长弹性为正,与两期一致,指示性否定高价挤出。",√ price_multiyear_gated.json,核对证据文件与sha
 20,URCAL.final-absprice-panel-positive.2026-12,通过,"程序化解析官方年鉴HTML(2006-2011)住宅均价+2004,配真实常住人口,城市聚类FE弹性为正,否定高价挤出人口。",√ price_panel_FINAL.json,核对证据文件与sha
-21,URCAL.netmigration-causal-awaiting-file.2026-12,受阻,"净迁移(常住−户籍)对房价的因果弹性(双向FE+滞后+事件研究,城市聚类SE)已就绪并自检通过,待图灵数据/数研Lab原始版人口Excel上传即可运行。",无evidence字段,核对证据文件与sha
+21,URCAL.netmigration-causal-awaiting-file.2026-12,受阻,"净迁移(常住−户籍)对房价的因果弹性(双向FE+滞后+事件研究,城市聚类SE)已就绪并自检通过,待图灵数据/数研Lab原始版人口Excel上传即可运行。 [证据补锚 2026-12…",√ pop_netmigration_pipeline.py,核对证据文件与sha
 22,URCAL.netmigration-stock-gap-positive.2026-12,通过,"图灵数据原始sheet常住2010(普查)-户籍2010(原始)构成的净占位差G对ln(2010官方绝对价)回归为正,支持高房价城市吸引净迁入而非挤出。",√ netmigration_findings.json,核对证据文件与sha
 23,URCAL.huanggang-annual-netmigration.2026-12,通过,"以黄冈统计年鉴2023/2024原表常住(2007-2023,用户提供)+图灵原始户籍构建年度净迁移存量差G=常住-户籍：G由2007年-64.3万深化至2021年-146.2万(…",√ huanggang_netmigration_test.json,核对证据文件与sha
 24,URCAL.huanggang-pdf-audit-extended.2026-12,通过,对用户黄冈转录做官方PDF独立审计：发现2处转录误差(2013:625.19→官方624.19; 2015:629.10→627.60)，其余15年全吻合；并从PDF新增2000-…,√ huanggang_audited.json,核对证据文件与sha
-25,URCAL.inflow-tier-elasticity-prelim.2026-12,通过,"流入型城市(n=7)内部:净迁移率对ln(2010官方绝对价)弹性为正且显著,G_rate(%)~lnP β=+34.34(t=4.82,R2=0.74,corr=+0.72)。",× typed_elasticity_prelim.json,!!证据hash需人工复核
+25,URCAL.inflow-tier-elasticity-prelim.2026-12,通过,"流入型城市(n=7)内部:净迁移率对ln(2010官方绝对价)弹性为正且显著,G_rate(%)~lnP β=+34.34(t=4.82,R2=0.74,corr=+0.72)。 …",√ typed_elasticity_prelim.json,核对证据文件与sha
 26,URCAL.formal-elasticity-positive.2026-12,通过,"12城横截面(11流入+1流出)HC0稳健估计:净迁移率对ln(2010官方绝对价)弹性β=+32.76(t=3.36),剔除京沪后+38.05(t=3.67),水平值+590.6…",√ formal_elasticity.json,核对证据文件与sha
 27,URNET.bartik-share-iv-positive.2026-12,通过,"以2010普查前定净迁入份额s_c=G2010/pop2010(=份额×全国住房需求冲击的Bartik暴露)为lnP2010的工具,2SLS估计最新时点G_rate~lnP:第一阶…",√ bartik_iv_v1.json | √ netmigration_findings.json,核对证据文件与sha
 28,URNET.price-comovement-converge-null.2026-12,未通过,"35城官方住宅均价2006-2011:房价向全国趋势的β收敛系数<=0且不显著(t<2),或sigma发散(sigma2011/sigma2006>1)——EMR2025式联动/对…",√ comovement_beta.json,核对证据文件与sha
@@ -32,24 +32,24 @@
 31,URNET.outflow-anchor-deepening.2026-12,通过,"流出市锚点面板(2010六普/2024公报,全verified,无插值):阜新G-10.45→-21.30万、齐齐哈尔-31.41→-132.70万(缺口翻两番)、菏泽-130.0…",√ outflow_anchor_panel.json,核对证据文件与sha
 32,URNET.hidden-shrinkers-scan.2026-12,通过,"2594个县级单元(六普→七普普查实数,剔除区划跳变±60%代理):514县(19.8%)在市域总人口增长的同时本县人口下降(中位降幅-5.42%);932县市县双降;917县市县…",√ hidden_shrinkers_scan.json | √ hidden_shrinkers_full.csv,核对证据文件与sha
 33,URENG.diagnostic-veto-consistency.2026-12,通过,回灌回测发现引擎否决/推荐脱钩bug(红线3否决T4后画像匹配仍推荐T4);修复为否决一致性闸门(推荐命中已否决模型→降级E5底账)。修复后514隐藏收缩县在保守口径(pop_tr…,√ hidden_shrinkers_diagnostic.json,核对证据文件与sha
-34,URTYP.mechanism-model-v01.2026-12,通过,三轴机制模型(收缩深度×虹吸强度×机构背离)14县实测:H1最大类占比>=40%通过(T-B 57.1%);H2 T-A与T-B背离差>=1未通过(0.12);H3 Spearma…,× typology_mechanism.json,!!证据hash需人工复核
+34,URTYP.mechanism-model-v01.2026-12,通过,三轴机制模型(收缩深度×虹吸强度×机构背离)14县实测:H1最大类占比>=40%通过(T-B 57.1%);H2 T-A与T-B背离差>=1未通过(0.12);H3 Spearma…,√ typology_mechanism.json,核对证据文件与sha
 35,URTYP.two-stage-514.2026-12,通过,v0.3两段式第一段:X×Y两轴(阈值-15%/8%固定)铺满514隐藏收缩县——T-D 67.5%/T-C 22.4%/T-B 7.4%/T-A 2.7%。H1大样本通过(最大类…,√ typology_514.json,核对证据文件与sha
 36,URNET.heze-annual-G-panel.2026-12,通过,菏泽2014-2024年度净迁移面板(常住:年鉴汇编2014-2022+公报2023/2024;户籍:图灵原始+公报):10个年度G值连续可测——G从-146.8万(2014)稳定…,√ heze_annual_panel.json,核对证据文件与sha
 37,URNET.county-migration-full.2026-12,通过,"两期县级净迁移表v2: 用2020普查表3""本县(市、区)""列≈H(本县人户一致)替代不可得的公安户籍,配合H2010(2010表同列)→2621县双期NP=P−H净迁移可测;NP…",× 文件未找到,!!证据hash需人工复核
 38,URNET.xuwen-G-first.2026-12,通过,"徐闻县G=I−(P−H)首次县级全链条真实计算:P2020=63.33万(七普),H2020=79.17万(湛江统计年鉴2022年末公安户籍),I2020=3.89万(普查跨县迁入…",√ xuwen_G_first.json,核对证据文件与sha
-39,GNET.national-2020.stock.2026-12,通过,"全国县级户籍在外人口存量G首次规模化测量:2020期1991干净县合计2.39亿人(H源=县域统计年鉴面板原始sheet,SHA256 69a65b63daee77d7;I源=七普…",无evidence字段,核对证据文件与sha
-40,GNET.delta-2010-2020.87pct.2026-12,通过,全国县级户籍在外存量十年近乎翻倍:2010期1700干净县约1.28亿→2020期1991县约2.39亿(+87%);两期可比1514县中流出加深县占绝对多数;上海黄浦区G由-7.…,无evidence字段,核对证据文件与sha
-41,GNET.validation.triple.2026-12,通过,G估计三重独立验证通过:①与政府年鉴直采面板19条重叠记录中位偏差0.00%(仅同名县误配1条已由复合键消除);②与人口和就业年鉴2021的11个县级核验点10个偏差<0.6%(郸…,无evidence字段,核对证据文件与sha
-42,GNET.quality.flags137.2026-12,通过,全量质量标记如实登记:89县H疑似常住人口复制(|H-P|/P<1%且为流入型)+48县H疑似列错位(H<0.55P)合计137县剔除不参与估计;29跨市同名县因历史名称合并交叉错…,无evidence字段,核对证据文件与sha
-43,GNET.bulletin-direct.2026-12,通过,"公报散数据采集法首次系统性验证:16个大城市核心城区H从区级统计公报(西城148.6万/海淀240.9万,区政府官网原文)/地方志馆(硚口541947人精确)/人口和就业年鉴县级条…",无evidence字段,核对证据文件与sha
-44,GNET.xjuan2022.harvest.2026-12,通过,"GitHub公开镜像(data889/dataset)县域统计年鉴县市卷2022全省PDF免费收割:1711县户籍人口全角文本解析,1598县代码+省匹配,H2021独立面板存档;…",无evidence字段,核对证据文件与sha
+39,GNET.national-2020.stock.2026-12,通过,"全国县级户籍在外人口存量G首次规模化测量:2020期1991干净县合计2.39亿人(H源=县域统计年鉴面板原始sheet,SHA256 69a65b63daee77d7;I源=七普…",√ G_county_2020_v3_syH.csv,核对证据文件与sha
+40,GNET.delta-2010-2020.87pct.2026-12,通过,全国县级户籍在外存量十年近乎翻倍:2010期1700干净县约1.28亿→2020期1991县约2.39亿(+87%);两期可比1514县中流出加深县占绝对多数;上海黄浦区G由-7.…,√ G_county_2010_2020_delta.csv,核对证据文件与sha
+41,GNET.validation.triple.2026-12,通过,G估计三重独立验证通过:①与政府年鉴直采面板19条重叠记录中位偏差0.00%(仅同名县误配1条已由复合键消除);②与人口和就业年鉴2021的11个县级核验点10个偏差<0.6%(郸…,√ mark_vs_shuyan_outliers.csv | √ G_county_2020_v6_mark.csv,核对证据文件与sha
+42,GNET.quality.flags137.2026-12,通过,全量质量标记如实登记:89县H疑似常住人口复制(|H-P|/P<1%且为流入型)+48县H疑似列错位(H<0.55P)合计137县剔除不参与估计;29跨市同名县因历史名称合并交叉错…,√ G_county_2020_v3_syH.csv,核对证据文件与sha
+43,GNET.bulletin-direct.2026-12,通过,"公报散数据采集法首次系统性验证:16个大城市核心城区H从区级统计公报(西城148.6万/海淀240.9万,区政府官网原文)/地方志馆(硚口541947人精确)/人口和就业年鉴县级条…",√ county_H_panel.csv,核对证据文件与sha
+44,GNET.xjuan2022.harvest.2026-12,通过,"GitHub公开镜像(data889/dataset)县域统计年鉴县市卷2022全省PDF免费收割:1711县户籍人口全角文本解析,1598县代码+省匹配,H2021独立面板存档;…",√ H_panel_2021_xjuan.csv,核对证据文件与sha
 45,GNET.national-deepening.2026-12,通过,2010-2020 全国县级G在90.7%可比县增加(1623/1790)，全国从1.43亿增至2.52亿(+76%)——流出深化是结构性事实,√ G_county_delta_v2.csv,核对证据文件与sha
 46,GNET.i-inference-robust.2026-12,通过,"I2020通过log回归从I2010高置信推断(CV R2=0.884,n=2463)，7县全部出合理G值(flag=inferred)",√ I_inferred_summary.json,核对证据文件与sha
 47,GNET.spatial-autocorr.2026-12,通过,"dG(户籍在外人口十年变化)存在显著正向空间自相关(Moran's I=0.2015, Z=13.38, p<0.001), LISA识别出140个流出走廊HH簇和113个流入冷点…",√ spatial_moran_results.json,核对证据文件与sha
 48,GNET.ll-magnet-clusters.2026-12,通过,"LL冷区(流出放缓/回吸)高度聚集于两类区域：(1)温州都市圈(苍南/龙湾/永嘉/瑞安/平阳/文成/仙居/温岭/东阳/永康等29县),(2)内蒙古赤峰-包头城市群(松山/元宝山/红…",√ spatial_moran_results.json,核对证据文件与sha
 49,GNET.dg-drivers.2026-12,通过,dG(流出加速)的可观测驱动因子：人口已减少(-9.8% vs +5.9%)、劳动力占比低(58.9% vs 63.3%)、老龄化加速快(+6.1 vs +4.6pp)——流出恶化…,√ dg_drivers_v2.json,核对证据文件与sha
 50,GNET.60pct-threshold.2026-12,通过,"劳动力占比60%是可证伪的临界阈值：高dG组中位57.5%(<60%) vs 低dG组62.9%(>60%),差异p<1e-62;全国905县(32.6%)已破60%,其中716县…",√ priority_shrinkage_716.csv,核对证据文件与sha
-51,GNET.magnet-real-vs-pseudo.2026-12,通过,"LL磁吸簇存在两种机制且可判别:温州=真破环(市域常住中位+8.6%,9/12县增长,劳动力中位67.2%,苍南ΔG-41.1万)、赤峰=伪磁吸(市域常住中位-11.7%,仅3/1…",无evidence字段,核对证据文件与sha
+51,GNET.magnet-real-vs-pseudo.2026-12,通过,"LL磁吸簇存在两种机制且可判别:温州=真破环(市域常住中位+8.6%,9/12县增长,劳动力中位67.2%,苍南ΔG-41.1万)、赤峰=伪磁吸(市域常住中位-11.7%,仅3/1…",√ ll_magnet_clusters.json | √ CASE_magnet_clusters.md,核对证据文件与sha
 52,SVC.dual-mismatch.2026-12,通过,"716收缩县人口流失(>5%)后,公共服务供给呈双重错配:(1)教育供给撤并远快于生源下降(学校中位-31%vs生源中位-6%,每校学生+42%,78%县撤并超需求);(2)医疗供…",√ service_dual_mismatch.json,核对证据文件与sha
 53,TOOLKIT.second-domain-verified.2026-12,通过,"TOOLKIT可证伪数据审计制度在第二领域(县域公共服务/教育/医疗)成功复用:直接消费已有数研县域面板81字段(教育/卫生/养老/财政),零新增采集,沿用同套口径过滤(剔除教学点…",√ service_mismatch_v2.csv,核对证据文件与sha
 54,FISCAL.self-sufficiency-decline.2026-12,通过,"收缩县(普查人口流失>5%)的财政自给能力恶化显著快于增长县:支出增速-收入增速剪刀差 50.2pp,为增长县(27.9pp)的1.8倍;财政自给率(一般预算收入/支出)中位 21…",√ fiscal_control.json | √ fiscal_mismatch_summary.json,核对证据文件与sha
@@ -59,14 +59,14 @@
 58,PENSION.crosscheck-65plus-nonparametric.2026-12,通过,"独立稳健性交叉验证(65+口径+非参数检验,与规范版PENSION.supply-gap的60+口径/bootstrap互为补充):收缩县每万65+老人床位244→221(覆盖比-…",√ pension_mismatch_crosscheck.json,核对证据文件与sha
 59,URGOV.fcf-schema-unification.2026-12,通过,FCF声明库完成结构统一:全部声明严格通过garden-fcf v1 schema-A(此前仅26/58)。27条非合规声明经无损规整——caveats/refutation/da…,√ fcf_unify_audit.json | √ claims.fcf.pre-unify.json,核对证据文件与sha
 60,GNET.mark-hukou-validation.2026-12,通过,"双独立县域源交叉验证H:马克数据网《县域户籍2000-2020》原始sheet 与既有数研H面板在2393个共同县代码上,H2020中位相对偏差0.0%(仅7县>5%,已隔离复核)…",√ mark_recovery_summary.json | √ mark_vs_shuyan_outliers.csv,核对证据文件与sha
-61,URBAN.wri7th-open-inflow-source,通过,"世界资源研究所(WRI)公开S3发布的七普分县数据(data_county,age_47/48/49=户口登记地在外三分类)是合法可引用的县级迁入源，覆盖3115单元含市辖区；与本…",× 文件未找到 | √ G_county_2020_v7_wri.csv,!!证据hash需人工复核
+61,URBAN.wri7th-open-inflow-source,通过,"世界资源研究所(WRI)公开S3发布的七普分县数据(data_county,age_47/48/49=户口登记地在外三分类)是合法可引用的县级迁入源，覆盖3115单元含市辖区；与本…",√ wri_census_7th_table3.xlsx | √ G_county_2020_v7_wri.csv,核对证据文件与sha
 62,URBAN.data-vacuum-shrinkage-proxy,通过,分县户籍数据难公开的城市，其辖县2010-2020常住降幅显著更大(中位-2.80% vs -1.36%;跌超15%县占23.1% vs 13.9%);官方14座资源枯竭收缩城市中…,√ data_vacuum_analysis.json,核对证据文件与sha
 63,URBAN.composite-risk-vacuum-overlap,通过,"每县复合风险指数(收缩深度+财政自给率及其降幅+老龄化+ΔG,z均值,含财政合理性护栏)对2251县排序:数据真空城市辖县复合风险均值0.082>其余-0.053,且在Top150…",√ composite_risk_index.csv,核对证据文件与sha
-64,URBAN.data-latency-liaoning-anomaly,通过,"数据质量六维(疏密/滞后/精度/冲突/残影/渠道)。残影通道实测证伪了""辽宁省级官方数据滞后"":辽宁统计公报/年鉴按年准时(2023-2025公报齐,年鉴2021-2024连续),…",√ data_quality_dims.json | × 文件未找到,!!证据hash需人工复核
+64,URBAN.data-latency-liaoning-anomaly,通过,"数据质量六维(疏密/滞后/精度/冲突/残影/渠道)。残影通道实测证伪了""辽宁省级官方数据滞后"":辽宁统计公报/年鉴按年准时(2023-2025公报齐,年鉴2021-2024连续),…",√ data_quality_dims.json | √ DATA_QUALITY_六维.md,核对证据文件与sha
 65,URBAN.stat-health-quadrant-targeting,通过,"把统计健康度(数研序列长度+最晚年+经济字段覆盖+冲突标志)与复合风险二维叠加,2212县分四象限:Q1高危×数据盲区576县(26.0%)为""实体在塌+数据又薄""的双重盲区,数据…",√ stat_health_quadrant.csv,核对证据文件与sha
 66,URBAN.liaoning-yearbook-latency,通过,"残影通道规模化样板:读辽宁省政府官网年鉴发布索引(纯日期戳,不爬数据)。辽宁年鉴按口径(数据年T-1)准时,近年数据年末→发布中位约15个月,无省级断更;但辽宁统计局局长信箱202…",√ liaoning_yearbook_latency.json,核对证据文件与sha
 67,URBAN.province-county-latency-decoupling,通过,"同法套用对照省:省级年鉴数据年末→发布中位滞后黑龙江12月<江苏13月<辽宁14月,三省均准时;分县真空最重的黑龙江省级反而最快→省级出版节奏与县级真空解耦。阜新为能力型真空直接证…",√ province_latency_cross.json,核对证据文件与sha
 68,URBAN.urban-district-double-invisibility,通过,"市辖区双重不可见(双尾失明):主流县域财政面板(数研县域统计年鉴系)结构性排除核心市辖区,126个缺分县户籍单元与2212复合风险覆盖县代码重叠为0。缺考单元呈双尾分布——G3能力…",√ G_ticket_126.csv,核对证据文件与sha
-69,URBAN.vacuum-reversibility-layer-split,通过,"真空可逆性层间分化:批量补发(A型日期戳)显示L1省级年鉴真空已自愈——全国扫描(31省检索,24省取得日期戳):8起同日批量补发脉冲共清零53卷历史真空(云南13卷@2020-0…",× 文件未找到 | √ selfheal_scan.json,!!证据hash需人工复核
-70,URBAN.l3-city-yearbook-online-tiering,通过,"L3市级年鉴电子化公开抽样扩至15市(补沈阳G0/武汉G1):严格G0 5/15≈33%(徐州/黄石/岳阳*/佛山*),公开可得(G0+G1)10/15≈67%;信箱互动案例5起(…",× 文件未找到 | × FRAMEWORK_数据即信号_v1.md | √ l3_scan_final19.json,!!证据hash需人工复核
+69,URBAN.vacuum-reversibility-layer-split,通过,"真空可逆性层间分化:批量补发(A型日期戳)显示L1省级年鉴真空已自愈——全国扫描(31省检索,24省取得日期戳):8起同日批量补发脉冲共清零53卷历史真空(云南13卷@2020-0…",√ FRAMEWORK_数据即信号_v1.md | √ selfheal_scan.json,核对证据文件与sha
+70,URBAN.l3-city-yearbook-online-tiering,通过,"L3市级年鉴电子化公开抽样扩至15市(补沈阳G0/武汉G1):严格G0 5/15≈33%(徐州/黄石/岳阳*/佛山*),公开可得(G0+G1)10/15≈67%;信箱互动案例5起(…",√ FRAMEWORK_数据即信号_v1.md | √ FRAMEWORK_数据即信号_v1.md | √ l3_scan_final19.json,核对证据文件与sha
 71,URBAN.quad-overlap-priority,通过,"四重叠加(高危象限Q1x716紧急名单x126缺H工单x财政弱ss20<0.3):≥2项832县,三项全中226县为治理最高优先级交集(湖南/辽宁/广东集中,榜首衡阳县-19.5%…",√ quad_overlap_ranking.csv,核对证据文件与sha
