@@ -71,5 +71,5 @@ python3 -m unittest discover -s tests -v
 
 本项目沉淀的领域无关数据治理制度已打包：见 [`TOOLKIT.md`](TOOLKIT.md)。
 - 新领域接入教程：[`docs/toolkit_quickstart.md`](docs/toolkit_quickstart.md)（以县域教育资源审计为例，六步 30 分钟）
-- 许可：代码 MIT，数据与文档 CC BY 4.0 署名（见 `LICENSE`）；无偿公开模板，供他人申请复用，本人不申请专利、不持权益。
+- 许可：一律以 [`LICENSE`](LICENSE) 正文为准，仓库内**不存在** CC BY 4.0 授权。该文件在 MIT 正文基础上另加两条附加条款：① 由本仓数据集、账本、登记簿与文字材料派生的成果，须署名「Qiao, Han / urban-rural-cluster-sim」(乔瀚)；② 再分发审计规程（状态分级、交叉校验标准、冲突登记、漏登即违规，即 `TOOLKIT.md` §1 的四项）时须原样复制，或明确标注已修改。数据与文档按「现状」提供、不附任何担保；每个数据点带自身状态标签（`verified` / `third_party` / `conflict` / `rejected`），引用前须自行复核。无偿公开模板，供他人申请复用，本人不申请专利、不持权益。
 - 实战检验：14 县试点（覆盖率 71.4%）、两次 AI 农场文拦截、四处双源冲突留痕、一次引擎 bug 回灌发现、一次自我更正。
