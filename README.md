@@ -2,8 +2,8 @@
 
 
 > [!NOTE]
-> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-13 · 202 次提交 · **独立工具产品**
-> 🏠 [账户主页](https://github.com/yimeng2026) ｜ 🗂 [全目录 garden-index](https://github.com/yimeng2026/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/yimeng2026/garden-registry)
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-25 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/urban-rural-cluster-sim/commits/main) · **独立工具产品**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
 
 本工程严格依据《城乡发展模式层级组合体系研究报告.pdf》与《可以.docx》的理论重构，结合 GitHub 开源城市与区域仿真模型架构（[UDST/urbansim](https://github.com/UDST/urbansim)、[martnzach-wq/KNOWING-integrated-SD-model](https://github.com/martnzach-wq/KNOWING-integrated-SD-model)、[EMob-Lab/MnMS](https://github.com/EMob-Lab/MnMS)）工程化实现。
 
@@ -55,17 +55,17 @@ python3 -m unittest discover -s tests -v
 
 | 项目 | 关系 |
 |---|---|
-| [evidence-schema](https://github.com/yimeng2026/evidence-schema) | 阈值标定与证据格式（prox 150→50、逐年 access 分位） |
-| [garden-simulator](https://github.com/yimeng2026/garden-simulator) | 模型/仿真引擎来源 |
-| [garden-registry](https://github.com/yimeng2026/garden-registry) | 运营登记与开工判定 |
-| [garden-null-registry](https://github.com/yimeng2026/garden-null-registry) | 距离-收缩 null 登记（§近城） |
-| [garden-cea](https://github.com/yimeng2026/garden-cea) | 产业园区迁移与城乡模式耦合（算力余热园区等直接相关） |
+| [evidence-schema](https://github.com/YIMENGLAOSHI/evidence-schema) | 阈值标定与证据格式（prox 150→50、逐年 access 分位） |
+| [garden-simulator](https://github.com/YIMENGLAOSHI/garden-simulator) | 模型/仿真引擎来源 |
+| [garden-registry](https://github.com/YIMENGLAOSHI/garden-registry) | 运营登记与开工判定 |
+| [garden-null-registry](https://github.com/YIMENGLAOSHI/garden-null-registry) | 距离-收缩 null 登记（§近城） |
+| [garden-cea](https://github.com/YIMENGLAOSHI/garden-cea) | 产业园区迁移与城乡模式耦合（算力余热园区等直接相关） |
 
-**完整目录**：[garden-index](https://github.com/yimeng2026/garden-index)
+**完整目录**：[garden-index](https://github.com/YIMENGLAOSHI/garden-index)
 
 ---
 
-**跨线连接层**：[映射表](https://github.com/yimeng2026/garden-crosswalk) · [领域模板](https://github.com/yimeng2026/garden-templates) · [端到端演示](https://github.com/yimeng2026/garden-demo) · [总索引](https://github.com/yimeng2026/garden-index)
+**跨线连接层**：[映射表](https://github.com/YIMENGLAOSHI/garden-crosswalk) · [领域模板](https://github.com/YIMENGLAOSHI/garden-templates) · [端到端演示](https://github.com/YIMENGLAOSHI/garden-demo) · [总索引](https://github.com/YIMENGLAOSHI/garden-index)
 
 ## 工具包（方向6 · 可复用规程）
 
