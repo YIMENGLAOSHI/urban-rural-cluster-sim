@@ -1,3 +1,15 @@
+---
+title: "TOOLKIT · 可证伪数据审计工具包 v1.3"
+author: "TOE-SYLVA"
+date: "2026-12-25"
+version: "v1.0"
+status: DRAFT
+keywords:
+  - "这套工具包解决什么问题"
+  - "核心制度"
+  - "1 状态分级"
+  - "2 交叉校验最低标准"
+---
 # TOOLKIT · 可证伪数据审计工具包 v1.3
 
 > 从 urban-rural-cluster-sim 项目（2026-10 至 2026-12）中沉淀出的**领域无关**数据治理与审计规程。
